@@ -41,6 +41,120 @@ std::unordered_map<std::string, std::vector<std::shared_ptr<task>>> UOMAP_global
 
 
 
+bool is_valid_time_string(const std::string &time)
+{
+    bool hour = false, minute = false, day = false;
+    unsigned long number = 0, UL_time = 0;
+
+	for(const char &c: time)
+	{
+        if(!(c >= '0' && c <= '9'))
+        {
+            switch(c)
+            {
+                case 'd': case 'D':
+                {
+                    // okavela hour, minute, day false unte, we make day true
+                    // this is so that only one time these letters are encountered.
+                    // malli encounter aithe we return false
+                    if(!hour && !minute && !day) // !minute && !hour is to avoid 12m15h kind... 
+                    {
+                       day = true;
+                       UL_time += (number * 24 * 60);
+                       number = 0;
+                    }
+                    else
+                    {
+                        logwarn << "returning cuz invalid_time_day_input";
+                        return false;
+                    }
+                } break;
+                case 'h': case 'H':
+                {
+                    // okavela hour, minute, day false unte, we make day true
+                    // this is so that only one time these letters are encountered.
+                    // malli encounter aithe we return false
+                    if(!minute && !hour) // !minute is to avoid 12m15h kind... 
+                    {
+                        hour = true;
+                    }
+                    else
+                    {
+                        logwarn << "returning cuz 'invalid_time_day_input'";
+                        return false;
+                    }
+                    // to avoid 12d12345d....
+                    if(day && number > 24)
+                    {
+                        logwarn << "returning cuz invalid_time_hour_input'";
+                        return false;
+                    }
+                    else
+                    {
+                        UL_time += (number * 60);
+                        number = 0;
+                    }
+                } break;
+                case 'm': case 'M':
+                {   
+                    // okavela hour, minute, day false unte, we make day true
+                    // this is so that only one time these letters are encountered.
+                    // malli encounter aithe we return false
+                    if(!minute)
+                    {
+                        minute = true;
+                    }
+                    else
+                    {
+                        logwarn << "returning cuz 'invalid_time_input'";
+                        return false;
+                    }
+
+                    // to avoid 12d24h12342342m
+                    if((day || hour) && number > 60)
+                    {
+                        logwarn << "returning cuz 'invalid_time_minute_input'";
+                        return false;
+                    }
+                    else
+                    {
+                        UL_time += number;
+                        number = 0;
+                    }
+                } break;
+                // okavela other than d, m, h letters osthe we return this as false string.
+                default:
+                {
+                    logwarn << "returning cuz 'invalid_time_input'";
+                    return false;
+                }
+            } // switch end
+        } // if end
+        else
+        {
+            number *= 10;
+            number += (c - '0');
+
+            // to avoid 12d24h12342342 where minute doesnt have 'm' at the end
+            if((day || hour) && number > 60)
+            {
+                logwarn << "returning cuz 'invalid_time_minute_input'";
+                return false;
+            }
+        } // else end
+	} // range based for loop end
+ 
+    return true;
+}
+
+
+
+
+
+
+
+
+
 
 task string_to_task_object(std::string &str)
 {
@@ -203,6 +317,20 @@ std::string convert_string_to_time(unsigned long time)
 
 
 
+unsigned long convert_timestring_to_unsigned_long(const std::string &time_str)
+{
+
+}
+
+
+
+
+
+
+
+
+
+
 void show_tasks(std::vector<std::shared_ptr<task>> temp, int iterate = 10) noexcept(true)
 {
     loginfo << "function start";
@@ -326,11 +454,14 @@ bool save_tasks_into_file()
 
 
 
-unsigned long input_string_to_time()
+unsigned long input_string_to_time(std::string time = "")
 {
     loginfo << "function start";
-	std::string time, chunk;
-	std::getline(std::cin, time);
+	std::string chunk;
+
+    if(time.empty())
+    	std::getline(std::cin, time);
+
 	unsigned long UL_time = 0, number = 0;
     bool minute = false, hour = false, day = false;
 
@@ -575,14 +706,45 @@ void create_new_task(const std::vector<std::string> &tokens)
 
 	try
 	{
-		std::cout << "Task Title: ";
-		std::getline(std::cin, new_task.title);
+        if(tokens.size() <= 1)
+        {
+		    std::cout << "Task Title: ";
+		    std::getline(std::cin, new_task.title);
+        }
+        else
+        {
+            new_task.title = tokens.at(1);
+        }
 
-		std::cout << "Task Description: ";
-		std::getline(std::cin, new_task.description);
 
-		std::cout << "Time needed to complete this task(XdXhXm): ";
-		new_task.time_needed = input_string_to_time();
+        if(tokens.size() <= 2)
+        {
+	    	std::cout << "Task Description: ";
+    		std::getline(std::cin, new_task.description);
+        }
+        else
+        {
+            new_task.description = tokens.at(2);
+        }
+
+
+        if(tokens.size() <= 3)
+        {
+	    	std::cout << "Time needed to complete this task(XdXhXm): ";
+    		new_task.time_needed = input_string_to_time();
+        }
+        else
+        {
+            if(is_valid_time_string(tokens.at(3)))
+            {
+                new_task.time_needed = input_string_to_time(tokens.at(3));
+            }
+            else
+            {
+                loginfo << "Invalid time Format";
+                throw invalid_time_input("Invalid Format\n");
+            }
+        }
 
 		std::cout << "Priority of this task compared to other tasks: ";
 		std::cin >> new_task.priority;
@@ -683,7 +845,11 @@ void start() noexcept(true)
                 loginfo << "============ END ============";
 				return;
 			}
-			else
+            else if(tokens.at(0) == "range")
+            {
+                std::cout << "this works";
+            }
+            else
 			{
 				std::cerr << "Unknown command: " << tokens[0] << '\n';
 			}

@@ -37,6 +37,8 @@ std::unordered_map<std::string, std::vector<std::shared_ptr<task>>> UOMAP_global
 
 
 
+/*****************************************************************************************************************/
+
 
 
 
@@ -151,6 +153,8 @@ bool is_valid_time_string(const std::string &time)
 
 
 
+/*****************************************************************************************************************/
+
 
 
 
@@ -210,6 +214,8 @@ task string_to_task_object(std::string &str)
 
 
 
+
+/*****************************************************************************************************************/
 
 
 
@@ -276,6 +282,8 @@ bool load_tasks_into_containers() noexcept(true)
 
 
 
+/*****************************************************************************************************************/
+
 
 
 
@@ -312,6 +320,8 @@ std::string convert_string_to_time(unsigned long time)
 
 
 
+/*****************************************************************************************************************/
+
 
 
 
@@ -325,6 +335,8 @@ unsigned long convert_timestring_to_unsigned_long(const std::string &time_str)
 
 
 
+
+/*****************************************************************************************************************/
 
 
 
@@ -352,6 +364,8 @@ void show_tasks(std::vector<std::shared_ptr<task>> temp, int iterate = 10) noexc
 
 
 
+
+/*****************************************************************************************************************/
 
 
 
@@ -393,13 +407,23 @@ std::vector<std::string> get_input() noexcept(true)
 			tokens.push_back(chunk);
 			chunk.clear();
 		}
+
+        // condition: "this"[]<--is a test string
+        // this catches 'space'. or else it goes into else case and adds into chunk getting this kind of result after cotated string: []string
+        else if(c == ' ' && !inside_cotations && chunk.empty())
+        {
+            continue;
+        }
+
 		else
 		{
 			// why this condition?
-			if(c != '"')
-				chunk += c;
-		}
-	}
+			if(c != '"') 
+            {
+                chunk += c;
+            }
+        }
+	} // range for loop end
 	if(!chunk.empty())
 		tokens.push_back(chunk);
 
@@ -412,6 +436,7 @@ std::vector<std::string> get_input() noexcept(true)
 
 
 
+/*****************************************************************************************************************/
 
 
 
@@ -449,6 +474,7 @@ bool save_tasks_into_file()
 
 
 
+/*****************************************************************************************************************/
 
 
 
@@ -582,6 +608,8 @@ unsigned long input_string_to_time(std::string time = "")
 
 
 
+/*****************************************************************************************************************/
+
 
 
 
@@ -658,6 +686,8 @@ void add_task_to_containers(task new_task)
 
 
 
+/*****************************************************************************************************************/
+
 
 
 
@@ -694,6 +724,7 @@ std::unordered_set<std::string> input_task_keywords()
 
 
 
+/*****************************************************************************************************************/
 
 
 
@@ -706,6 +737,7 @@ void create_new_task(const std::vector<std::string> &tokens)
 
 	try
 	{
+        // Task title input 
         if(tokens.size() <= 1)
         {
 		    std::cout << "Task Title: ";
@@ -716,7 +748,7 @@ void create_new_task(const std::vector<std::string> &tokens)
             new_task.title = tokens.at(1);
         }
 
-
+        // Task description input
         if(tokens.size() <= 2)
         {
 	    	std::cout << "Task Description: ";
@@ -727,7 +759,7 @@ void create_new_task(const std::vector<std::string> &tokens)
             new_task.description = tokens.at(2);
         }
 
-
+        // Task time_needed input
         if(tokens.size() <= 3)
         {
 	    	std::cout << "Time needed to complete this task(XdXhXm): ";
@@ -745,9 +777,26 @@ void create_new_task(const std::vector<std::string> &tokens)
                 throw invalid_time_input("Invalid Format\n");
             }
         }
-
-		std::cout << "Priority of this task compared to other tasks: ";
-		std::cin >> new_task.priority;
+        
+        // Task Priority input
+        if(tokens.size() <= 4)
+        {
+    		std::cout << "Priority of this task compared to other tasks: ";
+    		std::cin >> new_task.priority;
+        }
+        else
+        {
+            try
+            {
+                new_task.priority = std::stoul(tokens.at(4));
+            }
+            catch(...)
+            {
+                std::cerr << "Priority Should be a number above 0\n";
+                logwarn << "returning cuz priority is not a number";
+                return;
+            }
+        }
 
         std::cout << "Keyword to identify this task (space seperates keywords): ";
         new_task.keywords = input_task_keywords();
@@ -782,6 +831,7 @@ void create_new_task(const std::vector<std::string> &tokens)
 
 
 
+/*****************************************************************************************************************/
 
 
 
@@ -860,3 +910,4 @@ void start() noexcept(true)
 		}
 	}
 }
+//int main() { start(); }

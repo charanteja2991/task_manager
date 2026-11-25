@@ -160,7 +160,7 @@ bool is_valid_time_string(const std::string &time)
 
 
 
-task string_to_task_object(std::string &str)
+task convert_string_to_task_object(std::string &str)
 {
     loginfo << "function start";
 	task task_obj;
@@ -242,7 +242,7 @@ bool load_tasks_into_containers() noexcept(true)
 	while(std::getline(tasks_file_reader, STR_line))
 	{
 		// creating a temporary task object
-		task task_obj = string_to_task_object(STR_line);
+		task task_obj = convert_string_to_task_object(STR_line);
 
 		VEC_tasks.push_back(std::make_shared<task>(task_obj)); // -------------------[]
 		VEC_task_priority.push_back(VEC_tasks.back()); // __________________________/
@@ -343,7 +343,7 @@ unsigned long convert_timestring_to_unsigned_long(const std::string &time_str)
 
 
 
-void show_tasks(std::vector<std::shared_ptr<task>> temp, int iterate = 10) noexcept(true)
+void show_tasks(std::vector<std::shared_ptr<task>> &temp, int iterate = 10) noexcept(true)
 {
     loginfo << "function start";
 	std::cout << "\n======================================================================================================\n\n";
@@ -358,6 +358,38 @@ void show_tasks(std::vector<std::shared_ptr<task>> temp, int iterate = 10) noexc
 	/************************** temporary code END ********************************/
 	std::cout << "\n======================================================================================================\n";
 
+    loginfo << "function end";
+}
+
+
+
+
+
+void show_tasks(std::vector<std::shared_ptr<task>> &temp, unsigned long from_index, unsigned long to_index) noexcept(true)
+{
+    loginfo << "function start";
+    
+    if(from_index > to_index)
+    {
+        for(auto index = from_index; index >= to_index; index--)
+        {
+            std::cout << temp[index]->title << "    "
+                      << temp[index]->description << "    "
+                      << convert_string_to_time(temp[index]->time_needed) << "    "
+                      << temp[index]->priority << '\n';
+        }
+    }
+    else // (to_index <= from_index)
+    {
+         for(auto index = to_index; index <= from_index; index++)
+        {
+            std::cout << temp[index]->title << "    "
+                      << temp[index]->description << "    "
+                      << convert_string_to_time(temp[index]->time_needed) << "    "
+                      << temp[index]->priority << '\n';
+        }
+    }
+    
     loginfo << "function end";
 }
 
@@ -837,6 +869,87 @@ void create_new_task(const std::vector<std::string> &tokens)
 
 
 
+void show_range(std::vector<std::string> &tokens)     
+{
+    loginfo << "functions started";
+    
+    unsigned long priority_from = 0, priority_to = 0, time_from = 0, time_to = 0;
+
+    auto getindex = [](std::vector<std::shared_ptr<task>> &container, unsigned long number, const char arg) mutable
+    {
+        int startindex = 0, endindex = container.size()-1, midindex = 0;
+      
+        if(arg == 'p' || arg == 'P')
+        {
+            // this loops locates where should the object be inserted...
+            while(startindex < endindex)
+            {
+                midindex = startindex + (endindex - startindex) / 2;
+               
+                if(container[midindex]->priority > number)
+                {
+                    endindex = midindex - 1;
+                }
+                else if(container[midindex]->priority < number)
+                {
+                    startindex = midindex + 1;
+                }
+                else
+                {
+                    break;
+                }
+            }
+        }
+        else if(arg == 't' || arg == 'T')
+        {
+            // this loops locates where should the object be inserted...
+            while(startindex < endindex)
+            {
+                midindex = startindex + (endindex - startindex) / 2;
+
+                if(container[midindex]->time_needed > number)
+                {
+                    endindex = midindex - 1;
+                }
+                else if(container[midindex]->time_needed < number)
+                {
+                    startindex = midindex + 1;
+				}
+                else
+                {
+                    break;
+                }
+            }
+        }
+    };
+
+    try
+    {
+        priority_from = std::stoul(tokens.at(1));   
+
+        unsigned long index = 0;
+
+
+
+    }
+    catch(...)
+    {
+
+    }
+
+    loginfo << "function ended";
+}
+
+
+
+
+
+/*****************************************************************************************************************/
+
+
+
+
+
 void start() noexcept(true)
 {
     loginfo << "============ NEW START ============\n\n";
@@ -884,6 +997,7 @@ void start() noexcept(true)
 						std::cout << line << '\n';
 					}	
 				}
+                tokens.clear();
 			}
 			else if (tokens.at(0) == "exit")
 			{
@@ -895,9 +1009,17 @@ void start() noexcept(true)
                 loginfo << "============ END ============";
 				return;
 			}
-            else if(tokens.at(0) == "range")
+            else if(tokens.at(0) == "show")
             {
-                std::cout << "this works";
+                if(tokens.size() == 2 || tokens.size() == 3)
+                {
+                    show_range(tokens);  
+                }
+                else
+                {
+                    std::cerr << "Wrong usage of command\n";
+                    logwarn << "Wrong usage of show command";
+                }
             }
             else
 			{
@@ -910,4 +1032,3 @@ void start() noexcept(true)
 		}
 	}
 }
-//int main() { start(); }

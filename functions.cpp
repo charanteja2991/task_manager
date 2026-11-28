@@ -2,7 +2,6 @@
 
 #include <fstream>
 #include <iostream>
-#include <mutex>
 #include <string>
 #include <sys/types.h>
 #include <vector>
@@ -874,8 +873,9 @@ void show_range(std::vector<std::string> &tokens)
     loginfo << "functions started";
     
     unsigned long priority_from = 0, priority_to = 0, time_from = 0, time_to = 0;
+    bool do_not_accept = false;
 
-    auto getindex = [](std::vector<std::shared_ptr<task>> &container, unsigned long number, const char arg) mutable
+    auto getindex = [](std::vector<std::shared_ptr<task>> &container, unsigned long number, const char arg) 
     {
         int startindex = 0, endindex = container.size()-1, midindex = 0;
       
@@ -896,6 +896,10 @@ void show_range(std::vector<std::string> &tokens)
                 }
                 else
                 {
+                    while(container[midindex]->priority == number)
+                    {
+                        midindex--;
+                    }
                     break;
                 }
             }
@@ -917,15 +921,24 @@ void show_range(std::vector<std::string> &tokens)
 				}
                 else
                 {
+                    while(container[midindex]->time_needed == number)
+                    {
+                        midindex--;
+                    }
                     break;
                 }
             }
         }
+
+        return midindex + 1;
     };
 
     try
     {
-        priority_from = std::stoul(tokens.at(1));   
+        priority_from = std::stoul(tokens.at(1)); // if it throws an except here, it means that is 'time' (5d4h3m...) and not 'priority'
+
+        // if it came past these, that means its valid number. and if any throw from here means something is not right in the number.
+        do_not_accept = true; 
 
         unsigned long index = 0;
 
@@ -934,6 +947,13 @@ void show_range(std::vector<std::string> &tokens)
     }
     catch(...)
     {
+        if(do_not_accept)
+        {
+            logwarn << "Error caught";
+            std::cerr << "Something not right";
+            return;
+        }
+
 
     }
 

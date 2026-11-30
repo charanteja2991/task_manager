@@ -1,18 +1,11 @@
 #pragma once
 
+#include "logger.cpp"
+
 #include <string>
-#include <chrono>
-#include <sstream>
-#include <iomanip>
-#include <fstream>
 #include <unordered_set>
 #include <iostream>
 
-std::ofstream logfile("tmlog.log", std::ios::app);
-
-#define loginfo logger(logfile, 'i', __FILE__, __LINE__, __PRETTY_FUNCTION__)
-#define logerr logger(logfile, 'e', __FILE__, __LINE__, __PRETTY_FUNCTION__)
-#define logwarn logger(logfile, 'w', __FILE__, __LINE__, __PRETTY_FUNCTION__)
 
 struct task
 {
@@ -34,6 +27,57 @@ struct task
 
     task(std::string tit, std::string desc = "NULL", unsigned long tm_needed = 0, unsigned long pri = 0, bool isdone = false) :
         title(tit), description(desc), time_needed(tm_needed), priority(pri), completed(isdone) {}
+
+    task operator() (const std::string &str)
+    {
+        loginfo << "function start";
+    	task task_obj;
+    	std::string chunk;
+    	int where = 0;
+
+    	for(const char &c: str)
+    	{
+    		if(c == '|' || c == ',')
+    		{
+    			switch(where)
+    			{
+    				case 0:
+    					task_obj.title = chunk;
+    				 	break;
+	    			case 1:
+		    			task_obj.description = chunk;
+			    	 	break;
+				    case 2:
+					    task_obj.time_needed = std::stoul(chunk);
+    					break;
+	    			case 3:
+		    			task_obj.priority = std::stoul(chunk);
+			    		break;
+				    case 4:
+					    task_obj.completed = std::stoi(chunk);
+    					break;
+	    			case 5:
+		    			task_obj.keywords.insert(chunk);
+			    		break;
+				    default:
+					    logerr << "faulty variable 'where' values\n";
+    			}
+
+	    		if(where != 5)
+		    		where++;
+
+			    chunk.clear();
+    		}
+	    	else
+		    {
+			    chunk += c;
+    		}
+	    }
+    	task_obj.keywords.insert(chunk);
+
+        loginfo << "Function end";
+    	return task_obj;
+    }
     
 };
 
@@ -92,61 +136,4 @@ class invalid_time_minute_input: public invalid_time_input
 public:
     invalid_time_minute_input(): invalid_time_input("classes.cpp -> invalid_time_minute_input") {}
     invalid_time_minute_input(const std::string &msg) : invalid_time_input(msg) {}
-};
-
-
-
-
-class logger
-{
-    std::string level, filename, function_name;
-    unsigned int line;
-    std::ofstream &logfile;
-
-    std::string get_current_time_stamp()
-    {
-        /*************** COPIED FROM AI *********************/
-
-        auto now = std::chrono::system_clock::now();
-        std::time_t now_c = std::chrono::system_clock::to_time_t(now);
-        std::stringstream ss;
-
-        ss << std::put_time(std::localtime(&now_c), "%d-%m-%Y %H:%M:%S");
-        return ss.str();
-
-        /****************************************************/
-    }
-
-public:
-
-    logger(std::ofstream &logfile_, char c, const std::string &filename, int line, const std::string &function_name) : logfile(logfile_), filename(filename), line(line), function_name(function_name)
-    {
-        switch(c)
-        {
-            case 'e': case 'E':
-                level = "ERROR";
-                break;
-            case 'w': case 'W':
-                level = "WARNING";
-                break;
-            case 'i': case 'I':
-                level = "INFO";
-            default:
-                {}
-        }
-    }
-
-    template <typename data_type>
-    logger& operator << (const data_type &data)
-    {
-        // logformat: [time & date] <filename> (line) 'function_name' [level] = message
-        logfile << "[" << get_current_time_stamp() << "] <"
-                << filename << "> ("
-                << line << ") '"
-                << function_name << "' ["
-                << level << "] = "
-                << data << std::endl;
-
-        return *this;
-    }
 };

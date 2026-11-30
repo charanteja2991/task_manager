@@ -1,10 +1,27 @@
 #pragma once
 
-#include "classes.cpp"
+#include "classes.cpp" // for task class and exceptions that also includes logger.cpp
+#include "converts.cpp"
+#include "functions.cpp" // for global variables
+
 
 #include <iostream>
+#include <thread>
 #include <string>
 #include <vector>
+
+// this is where all the main tasks addresses are lived.
+extern std::vector<std::shared_ptr<task>> VEC_tasks; 
+
+// these sort pointers according to priority and time
+extern std::vector<std::shared_ptr<task>> 
+	VEC_task_priority,
+	VEC_task_time;
+
+// hash map for string : *tasks that makes searching easy through keywords
+extern std::unordered_map<std::string, std::vector<std::shared_ptr<task>>> UOMAP_global_keywords;
+
+
 
 namespace input
 {
@@ -247,6 +264,68 @@ namespace input
 
     namespace file
     {
+        bool tasks_into_containers() noexcept(true)
+        {
+            loginfo << "function start";
+            // opening tasks.txt file
+            std::ifstream tasks_file_reader("tasks.txt");
+            
+            // if opened file doesnt open, this function returns false
+            if(!tasks_file_reader.is_open())
+            {
+                std::cerr << "No Tasks found\n";
+                loginfo << "function end";
+                return false;
+            }	
+            
+            std::string STR_line; 
+
+            // string is broken down here and new TASK objects are created and pushed into containers
+            while(std::getline(tasks_file_reader, STR_line))
+            {
+                // creating a temporary task object
+                task task_obj = convert::string_to_task_object(STR_line);
+
+                VEC_tasks.push_back(std::make_shared<task>(task_obj)); // -------------------[]
+                VEC_task_priority.push_back(VEC_tasks.back()); // __________________________/
+                VEC_task_time.push_back(VEC_tasks.back()); // _____________________________/
+                    
+
+                // keywords to store in unordred map so that searching globally would be easy
+                for(auto &s: task_obj.keywords)
+                {
+                    UOMAP_global_keywords[s].push_back(VEC_tasks.back());
+                }
+            }
+
+            std::thread priority_sort_thread(
+                []()
+                {
+                    std::sort(VEC_task_priority.begin(), VEC_task_priority.end());
+                }
+            );
+            
+            std::thread time_sort_thread(
+                []()
+                {
+                    std::sort(VEC_task_time.begin(), VEC_task_time.end());
+                }
+            );
+            
+            priority_sort_thread.join();
+            time_sort_thread.join(); 
+
+            
+            loginfo << "function end";
+            return true;
+        }
+
+
+
+
+
+        /*****************************************************************************************************************/
+
         
     } // file namespace end
 }

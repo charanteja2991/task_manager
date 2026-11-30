@@ -1,5 +1,7 @@
+#pragma once
+
 #include "converts.cpp"
-#include "inputs.cpp"
+#include "io.cpp"
 #include "classes.cpp"
 
 #include <fstream>
@@ -176,6 +178,8 @@ bool load_tasks_into_containers() noexcept(true)
 	{
 		// creating a temporary task object
 		task task_obj = convert::string_to_task_object(STR_line);
+
+//        task task_obj = static_cast<task>(STR_line);	// this is not working why...	
 
 		VEC_tasks.push_back(std::make_shared<task>(task_obj)); // -------------------[]
 		VEC_task_priority.push_back(VEC_tasks.back()); // __________________________/
@@ -611,7 +615,7 @@ void start() noexcept(true)
     loginfo << "============ NEW START ============\n\n";
     loginfo << "function start";
 	// loads task objects into VEC_task, VEC_task_priority, VEC_task_time, UOMAP_global_keywords
-	if(load_tasks_into_containers())
+	if(input::file::tasks_into_containers())
     {
         show_tasks(VEC_task_time);
     }

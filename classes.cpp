@@ -28,6 +28,8 @@ struct task
     task(std::string tit, std::string desc = "NULL", unsigned long tm_needed = 0, unsigned long pri = 0, bool isdone = false) :
         title(tit), description(desc), time_needed(tm_needed), priority(pri), completed(isdone) {}
 
+
+    // overload 1; converts string to task object 
     task operator() (const std::string &str)
     {
         loginfo << "function start";
@@ -78,7 +80,6 @@ struct task
         loginfo << "Function end";
     	return task_obj;
     }
-    
 };
 
 

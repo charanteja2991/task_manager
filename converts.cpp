@@ -104,7 +104,7 @@ namespace convert
 
     unsigned long timestring_to_unsigned_long(const std::string &time_str)
     {
-
+        return 0;
     }
 
 

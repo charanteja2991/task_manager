@@ -1,3 +1,4 @@
+#include "convert_functions.cpp"
 #include "classes.cpp"
 
 #include <fstream>
@@ -10,12 +11,6 @@
 #include <algorithm>
 #include <thread>
 #include <utility>
-
-std::ofstream logfile("tmlog.log", std::ios::app);
-
-#define loginfo logger(logfile, 'i', __FILE__, __LINE__, __PRETTY_FUNCTION__)
-#define logerr logger(logfile, 'e', __FILE__, __LINE__, __PRETTY_FUNCTION__)
-#define logwarn logger(logfile, 'w', __FILE__, __LINE__, __PRETTY_FUNCTION__)
 
 
 
@@ -159,68 +154,6 @@ bool is_valid_time_string(const std::string &time)
 
 
 
-task convert_string_to_task_object(std::string &str)
-{
-    loginfo << "function start";
-	task task_obj;
-	std::string chunk;
-	int where = 0;
-
-	for(char &c: str)
-	{
-		if(c == '|' || c == ',')
-		{
-			switch(where)
-			{
-				case 0:
-					task_obj.title = chunk;
-				 	break;
-				case 1:
-					task_obj.description = chunk;
-				 	break;
-				case 2:
-					task_obj.time_needed = std::stoul(chunk);
-					break;
-				case 3:
-					task_obj.priority = std::stoul(chunk);
-					break;
-				case 4:
-					task_obj.completed = std::stoi(chunk);
-					break;
-				case 5:
-					task_obj.keywords.insert(chunk);
-					break;
-				default:
-					logerr << "faulty variable 'where' values\n";
-			}
-
-			if(where != 5)
-				where++;
-
-			chunk.clear();
-		}
-		else
-		{
-			chunk += c;
-		}
-	}
-	task_obj.keywords.insert(chunk);
-
-    loginfo << "Function end";
-	return task_obj;	
-}
-
-
-
-
-
-/*****************************************************************************************************************/
-
-
-
-
-
-
 bool load_tasks_into_containers() noexcept(true)
 {
     loginfo << "function start";
@@ -241,7 +174,7 @@ bool load_tasks_into_containers() noexcept(true)
 	while(std::getline(tasks_file_reader, STR_line))
 	{
 		// creating a temporary task object
-		task task_obj = convert_string_to_task_object(STR_line);
+		task task_obj = convert::string_to_task_object(STR_line);
 
 		VEC_tasks.push_back(std::make_shared<task>(task_obj)); // -------------------[]
 		VEC_task_priority.push_back(VEC_tasks.back()); // __________________________/
@@ -287,61 +220,6 @@ bool load_tasks_into_containers() noexcept(true)
 
 
 
-
-std::string convert_string_to_time(unsigned long time)
-{
-    loginfo << "functions start";
-    std::string str_time;
-    unsigned long day_in_mins = 24 * 60, hour_in_mins = 60;
-    
-    if(time / day_in_mins > 0)
-    {
-        str_time += (std::to_string(time / day_in_mins) + 'd');
-        time %= day_in_mins;
-    }
-    if(time / hour_in_mins > 0)
-    {
-        str_time += (std::to_string(time / hour_in_mins) + 'h');
-        time %= hour_in_mins;
-    }
-    if(time > 0)
-    {
-        str_time += (std::to_string(time) + 'm');
-    }
-
-
-
-    loginfo << "function end";
-    return str_time;
-}
-
-
-
-
-
-/*****************************************************************************************************************/
-
-
-
-
-
-
-unsigned long convert_timestring_to_unsigned_long(const std::string &time_str)
-{
-
-}
-
-
-
-
-
-/*****************************************************************************************************************/
-
-
-
-
-
-
 void show_tasks(std::vector<std::shared_ptr<task>> &temp, int iterate = 10) noexcept(true)
 {
     loginfo << "function start";
@@ -351,7 +229,7 @@ void show_tasks(std::vector<std::shared_ptr<task>> &temp, int iterate = 10) noex
 	{
 		std::cout << temp[i]->title << "    "
 				  << temp[i]->description << "    "
-				  << convert_string_to_time(temp[i]->time_needed) << "    "
+				  << convert::string_to_time_string(temp[i]->time_needed) << "    "
 				  << temp[i]->priority << '\n';
 	}
 	/************************** temporary code END ********************************/
@@ -374,7 +252,7 @@ void show_tasks(std::vector<std::shared_ptr<task>> &temp, unsigned long from_ind
         {
             std::cout << temp[index]->title << "    "
                       << temp[index]->description << "    "
-                      << convert_string_to_time(temp[index]->time_needed) << "    "
+                      << convert::string_to_time_string(temp[index]->time_needed) << "    "
                       << temp[index]->priority << '\n';
         }
     }
@@ -384,7 +262,7 @@ void show_tasks(std::vector<std::shared_ptr<task>> &temp, unsigned long from_ind
         {
             std::cout << temp[index]->title << "    "
                       << temp[index]->description << "    "
-                      << convert_string_to_time(temp[index]->time_needed) << "    "
+                      << convert::string_to_time_string(temp[index]->time_needed) << "    "
                       << temp[index]->priority << '\n';
         }
     }

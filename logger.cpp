@@ -10,6 +10,11 @@
 
 std::ofstream logfile("tmlog.log", std::ios::app);
 
+#define loginfo logger(logfile, 'i', __FILE__, __LINE__, __PRETTY_FUNCTION__)
+#define logerr logger(logfile, 'e', __FILE__, __LINE__, __PRETTY_FUNCTION__)
+#define logwarn logger(logfile, 'w', __FILE__, __LINE__, __PRETTY_FUNCTION__)
+
+
 
 /************************************************************************************************/
 

@@ -683,6 +683,12 @@ void start() noexcept(true)
                     logwarn << "Wrong usage of show command";
                 }
             }
+            else if(tokens.at(0) == "save")
+            {
+                std::cout << "Saving into file..." << '\n';
+			    save_tasks_into_file();
+                std::cout << "Done\n";
+            }
             else
 			{
 				std::cerr << "Unknown command: " << tokens[0] << '\n';

@@ -7,6 +7,7 @@ random			- Suggests a random task
 delete <task_title>	- Deletes task from database
 done <task_title>	- Marks task as done
 help 			- Displays all available commands 
+save            - Saves the tasks into file
 exit 			- Exits the program... duhh!!
 
 ########################################################################################

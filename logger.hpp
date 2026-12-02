@@ -10,8 +10,6 @@ extern std::ofstream logfile;
 #define logwarn logger(logfile, 'w', __FILE__, __LINE__, __PRETTY_FUNCTION__)
 
 
-
-
 class logger
 {
     std::string level, filename, function_name;

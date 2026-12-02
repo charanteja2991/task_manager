@@ -1,10 +1,9 @@
-#pragma once
-
 // functions.cpp
 
+#include "functions.hpp"
 #include "converts.cpp"
 #include "io.cpp"
-#include "classes.cpp"
+#include "classes.hpp"
 
 #include <fstream>
 #include <iostream>
@@ -15,7 +14,7 @@
 #include <memory>
 #include <algorithm>
 #include <thread>
-#include <utility>
+//#include <utility>
 
 
 

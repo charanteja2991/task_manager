@@ -1,5 +1,3 @@
-#pragma once
-
 // converts.cpp
 
 #include "converts.hpp"
@@ -54,7 +52,7 @@ task convert::string_to_task_object(const std::string &str)
     task_obj.keywords.insert(chunk);
 
     loginfo << "Function end";
-    return task_obj;        
+    return task_obj;
 }
 
 

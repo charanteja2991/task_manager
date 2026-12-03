@@ -1,3 +1,5 @@
+// logger.cpp
+
 #include "logger.hpp"
 
 #include <iostream>
@@ -58,7 +60,7 @@ logger::logger(std::ofstream &logfile_, char c, const std::string &filename, int
 /************************************************************************************************/
 
 
-template <typename data_type>
+/*template <typename data_type>
 logger& logger::operator << (const data_type &data)
 {
     // logformat: [time & date] <filename> (line) 'function_name' [level] = message
@@ -70,4 +72,4 @@ logger& logger::operator << (const data_type &data)
             << data << std::endl;
 
     return *this;
-}
+}*/

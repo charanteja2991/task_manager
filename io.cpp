@@ -98,7 +98,7 @@ std::vector<std::string> input::user::get_tokens() noexcept(true)
 
 
 
-unsigned long input::user::string_to_time(std::string time = "")
+unsigned long input::user::string_to_time(std::string time)
 {
     loginfo << "function start";
     std::string chunk;

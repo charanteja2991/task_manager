@@ -12,7 +12,7 @@ namespace input
     namespace user
     {
         std::vector<std::string> get_tokens() noexcept(true);
-        unsigned long string_to_time(std::string);
+        unsigned long string_to_time(std::string time = "");
         std::unordered_set<std::string> task_keywords();
     }
 

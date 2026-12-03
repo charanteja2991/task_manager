@@ -3,12 +3,11 @@
 #include <string>
 #include <fstream>
 
-extern std::ofstream logfile;
-
 #define loginfo logger(logfile, 'i', __FILE__, __LINE__, __PRETTY_FUNCTION__)
 #define logerr logger(logfile, 'e', __FILE__, __LINE__, __PRETTY_FUNCTION__)
 #define logwarn logger(logfile, 'w', __FILE__, __LINE__, __PRETTY_FUNCTION__)
 
+extern std::ofstream logfile;
 
 class logger
 {
@@ -22,5 +21,16 @@ public:
     logger(std::ofstream&, char, const std::string&, int, const std::string&);
     
     template <typename data_type>
-    logger& operator << (const data_type &data);
+    logger& operator << (const data_type &data)
+    {
+        // logformat: [time & date] <filename> (line) 'function_name' [level] = message
+        logfile << "[" << get_current_time_stamp() << "] <"
+        << filename << "> ("
+        << line << ") '"
+        << function_name << "' ["
+        << level << "] = "
+        << data << std::endl;
+
+        return *this;
+    }
 };

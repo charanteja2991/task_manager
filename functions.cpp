@@ -1,9 +1,11 @@
 // functions.cpp
 
 #include "functions.hpp"
-#include "converts.cpp"
-#include "io.cpp"
+
+#include "converts.hpp"
+#include "io.hpp"
 #include "classes.hpp"
+#include "logger.hpp"
 
 #include <fstream>
 #include <iostream>
@@ -291,15 +293,15 @@ bool save_tasks_into_file()
     loginfo << "Function start";
 	std::ofstream tasks_file_writer("tasks.txt");
     
-    for(std::shared_ptr<task> ptr: VEC_tasks)
+    for(std::shared_ptr<task> &ptr: VEC_tasks)
     {
         std::string data = "";
         
-        data += (ptr->title + '|' 
-              + ptr->description + '|'
-              + std::to_string(ptr->time_needed) + '|'
-              + std::to_string(ptr->priority) + '|'
-              + std::to_string(ptr->completed) + '|');
+        data += (ptr->title + '|'
+             + ptr->description + '|'
+             + std::to_string(ptr->time_needed) + '|'
+             + std::to_string(ptr->priority) + '|'
+             + std::to_string(ptr->completed) + '|');
 
         for(const std::string &s: ptr->keywords)
         {
@@ -435,7 +437,7 @@ void create_new_task(const std::vector<std::string> &tokens)
         if(tokens.size() <= 3)
         {
 	    	std::cout << "Time needed to complete this task(XdXhXm): ";
-    		new_task.time_needed = input::user::string_to_time();
+            new_task.time_needed = input::user::string_to_time();
         }
         else
         {

@@ -281,7 +281,7 @@ bool input::file::tasks_into_containers() noexcept(true)
         return false;
     }	
     
-    std::string STR_line; 
+    std::string STR_line;
 
     // string is broken down here and new TASK objects are created and pushed into containers
     while(std::getline(tasks_file_reader, STR_line))
@@ -328,5 +328,3 @@ bool input::file::tasks_into_containers() noexcept(true)
 
 
 /*****************************************************************************************************************/
-
-

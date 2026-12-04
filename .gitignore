@@ -1,7 +1,8 @@
 a.out
 task_manager
-classes.o
 tasks.txt
-functions.o
 output/
 tmlog.log
+.qtcreator/
+build/
+CMakeLists.txt

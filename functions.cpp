@@ -2,7 +2,6 @@
 
 #include "functions.hpp"
 
-#include "converts.hpp"
 #include "io.hpp"
 #include "classes.hpp"
 #include "logger.hpp"
@@ -14,7 +13,6 @@
 #include <vector>
 #include <unordered_map>
 #include <memory>
-#include <algorithm>
 #include <thread>
 //#include <utility>
 
@@ -153,174 +151,7 @@ bool is_valid_time_string(const std::string &time)
 
 
 
-/*****************************************************************************************************************/
-
-
-
-
-
-
-bool load_tasks_into_containers() noexcept(true)
-{
-    loginfo << "function start";
-	// opening tasks.txt file
-	std::ifstream tasks_file_reader("tasks.txt");
-	
-	// if opened file doesnt open, this function returns false
-	if(!tasks_file_reader.is_open())
-	{
-		std::cerr << "No Tasks found\n";
-        loginfo << "function end";
-		return false;
-	}	
-	
-	std::string STR_line; 
-
-	// string is broken down here and new TASK objects are created and pushed into containers
-	while(std::getline(tasks_file_reader, STR_line))
-	{
-		// creating a temporary task object
-		task task_obj = convert::string_to_task_object(STR_line);
-
-//        task task_obj = static_cast<task>(STR_line);	// this is not working why...	
-
-		VEC_tasks.push_back(std::make_shared<task>(task_obj)); // -------------------[]
-		VEC_task_priority.push_back(VEC_tasks.back()); // __________________________/
-        VEC_task_time.push_back(VEC_tasks.back()); // _____________________________/
-			
-
-		// keywords to store in unordred map so that searching globally would be easy
-		for(auto &s: task_obj.keywords)
-		{
-			UOMAP_global_keywords[s].push_back(VEC_tasks.back());
-		}
-	}
-
-	std::thread priority_sort_thread(
-		[]()
-		{
-			std::sort(VEC_task_priority.begin(), VEC_task_priority.end());
-		}
-	);
-	
-	std::thread time_sort_thread(
-		[]()
-		{
-			std::sort(VEC_task_time.begin(), VEC_task_time.end());
-		}
-	);
-	
-	priority_sort_thread.join();
-	time_sort_thread.join(); 
-
-	
-    loginfo << "function end";
-	return true;
-}
-
-
-
-
-
-/*****************************************************************************************************************/
-
-
-
-
-
-void show_tasks(std::vector<std::shared_ptr<task>> &temp, int iterate = 10) noexcept(true)
-{
-    loginfo << "function start";
-	std::cout << "\n======================================================================================================\n\n";
-	/************************** temporary code START ********************************/
-	for(int i = 0; i < temp.size() && i < iterate; i++)
-	{
-		std::cout << temp[i]->title << "    "
-				  << temp[i]->description << "    "
-				  << convert::string_to_time_string(temp[i]->time_needed) << "    "
-				  << temp[i]->priority << '\n';
-	}
-	/************************** temporary code END ********************************/
-	std::cout << "\n======================================================================================================\n";
-
-    loginfo << "function end";
-}
-
-
-
-
-
-void show_tasks(std::vector<std::shared_ptr<task>> &temp, unsigned long from_index, unsigned long to_index) noexcept(true)
-{
-    loginfo << "function start";
-    
-    if(from_index > to_index)
-    {
-        for(auto index = from_index; index >= to_index; index--)
-        {
-            std::cout << temp[index]->title << "    "
-                      << temp[index]->description << "    "
-                      << convert::string_to_time_string(temp[index]->time_needed) << "    "
-                      << temp[index]->priority << '\n';
-        }
-    }
-    else // (to_index <= from_index)
-    {
-         for(auto index = to_index; index <= from_index; index++)
-        {
-            std::cout << temp[index]->title << "    "
-                      << temp[index]->description << "    "
-                      << convert::string_to_time_string(temp[index]->time_needed) << "    "
-                      << temp[index]->priority << '\n';
-        }
-    }
-    
-    loginfo << "function end";
-}
-
-
-
-
-
-/*****************************************************************************************************************/
-
-
-
-
-
-bool save_tasks_into_file()
-{
-    loginfo << "Function start";
-	std::ofstream tasks_file_writer("tasks.txt");
-    
-    for(std::shared_ptr<task> &ptr: VEC_tasks)
-    {
-        std::string data = "";
-        
-        data += (ptr->title + '|'
-             + ptr->description + '|'
-             + std::to_string(ptr->time_needed) + '|'
-             + std::to_string(ptr->priority) + '|'
-             + std::to_string(ptr->completed) + '|');
-
-        for(const std::string &s: ptr->keywords)
-        {
-            data += (s + ',');
-        }
-        data.resize(data.size()-1);
-        
-        tasks_file_writer << data << '\n';
-    }
-
-    loginfo << "function end";
-	return true;
-}
-
-
-
-
-
-/*****************************************************************************************************************/
+/***********************************************************************************************************************/
 
 
 
@@ -455,7 +286,7 @@ void create_new_task(const std::vector<std::string> &tokens)
         // Task Priority input
         if(tokens.size() <= 4)
         {
-    		std::cout << "Priority of this task compared to other tasks: ";
+            std::cout << "Priority of this task compared to other tasks (0 < priority <= 10): ";
     		std::cin >> new_task.priority;
         }
         else
@@ -463,10 +294,14 @@ void create_new_task(const std::vector<std::string> &tokens)
             try
             {
                 new_task.priority = std::stoul(tokens.at(4));
+                if(new_task.priority > 10)
+                {
+                    new_task.priority = 10;
+                }
             }
             catch(...)
             {
-                std::cerr << "Priority Should be a number above 0\n";
+                std::cerr << "Priority Should be a number 0 < and <= 10\n";
                 logwarn << "returning cuz priority is not a number";
                 return;
             }
@@ -511,116 +346,16 @@ void create_new_task(const std::vector<std::string> &tokens)
 
 
 
-void show_range(std::vector<std::string> &tokens)     
-{
-    loginfo << "functions started";
-    
-    unsigned long priority_from = 0, priority_to = 0, time_from = 0, time_to = 0;
-    bool do_not_accept = false;
-
-    auto getindex = [](std::vector<std::shared_ptr<task>> &container, unsigned long number, const char arg) 
-    {
-        int startindex = 0, endindex = container.size()-1, midindex = 0;
-      
-        if(arg == 'p' || arg == 'P')
-        {
-            // this loops locates where should the object be inserted...
-            while(startindex < endindex)
-            {
-                midindex = startindex + (endindex - startindex) / 2;
-               
-                if(container[midindex]->priority > number)
-                {
-                    endindex = midindex - 1;
-                }
-                else if(container[midindex]->priority < number)
-                {
-                    startindex = midindex + 1;
-                }
-                else
-                {
-                    while(container[midindex]->priority == number)
-                    {
-                        midindex--;
-                    }
-                    break;
-                }
-            }
-        }
-        else if(arg == 't' || arg == 'T')
-        {
-            // this loops locates where should the object be inserted...
-            while(startindex < endindex)
-            {
-                midindex = startindex + (endindex - startindex) / 2;
-
-                if(container[midindex]->time_needed > number)
-                {
-                    endindex = midindex - 1;
-                }
-                else if(container[midindex]->time_needed < number)
-                {
-                    startindex = midindex + 1;
-				}
-                else
-                {
-                    while(container[midindex]->time_needed == number)
-                    {
-                        midindex--;
-                    }
-                    break;
-                }
-            }
-        }
-
-        return midindex + 1;
-    };
-
-    try
-    {
-        priority_from = std::stoul(tokens.at(1)); // if it throws an except here, it means that is 'time' (5d4h3m...) and not 'priority'
-
-        // if it came past these, that means its valid number. and if any throw from here means something is not right in the number.
-        do_not_accept = true; 
-
-        unsigned long index = 0;
-
-
-
-    }
-    catch(...)
-    {
-        if(do_not_accept)
-        {
-            logwarn << "Error caught";
-            std::cerr << "Something not right";
-            return;
-        }
-
-
-    }
-
-    loginfo << "function ended";
-}
-
-
-
-
-
-/*****************************************************************************************************************/
-
-
-
-
-
 void start() noexcept(true)
 {
+
+    std::vector<std::string> tokens;
     loginfo << "============ NEW START ============\n\n";
     loginfo << "function start";
 	// loads task objects into VEC_task, VEC_task_priority, VEC_task_time, UOMAP_global_keywords
 	if(input::file::tasks_into_containers())
     {
-        show_tasks(VEC_task_time);
+        output::display::tasks(VEC_task_time);
     }
 	else 
 	{
@@ -629,8 +364,7 @@ void start() noexcept(true)
 
 	while(true)
 	{
-		std::vector<std::string> tokens = input::user::get_tokens();
-
+        tokens = input::user::get_tokens();
 		try
 		{
 			if(tokens.at(0) == "new")
@@ -642,7 +376,7 @@ void start() noexcept(true)
 			{
 				// shows tasks through priority till its end (thats why VEC_task_priority.size() is given)
 				// else only 10 tasks will be printed
-				show_tasks(VEC_task_priority, VEC_task_priority.size());
+                output::display::tasks(VEC_task_priority, VEC_task_priority.size());
 			}
 			else if (tokens.at(0) == "random")
 			{
@@ -659,35 +393,54 @@ void start() noexcept(true)
 					{
 						std::cout << line << '\n';
 					}	
-				}
+                }
+                else
+                {
+                    std::cerr << "Could not open commands.txt\n";
+                }
                 tokens.clear();
 			}
 			else if (tokens.at(0) == "exit")
 			{
 				std::cout << "Saving into file..." << '\n';
-			    save_tasks_into_file();
-                std::cout << "Done\n";
-                
-                loginfo << "function end";
-                loginfo << "============ END ============";
-				return;
-			}
-            else if(tokens.at(0) == "show")
-            {
-                if(tokens.size() == 2 || tokens.size() == 3)
+                if(output::file::tasks_into_file())
                 {
-                    show_range(tokens);  
+                    std::cout << "Done\n";
+                    loginfo << "function end";
+                    loginfo << "============ END ============";
+                    return;
+                }
+
+                std::cout << "Couldn't save into file..\n";
+            }
+            else if(tokens.at(0) == "pshow")
+            {
+                if(tokens.size() == 3)
+                {
+                    output::display::pshow(tokens);
                 }
                 else
                 {
                     std::cerr << "Wrong usage of command\n";
-                    logwarn << "Wrong usage of show command";
+                    logwarn << "Wrong usage of pshow command";
+                }
+            }
+            else if(tokens.at(0) == "tshow")
+            {
+                if(tokens.size() == 3)
+                {
+                    output::display::tshow(tokens);
+                }
+                else
+                {
+                    std::cerr << "Wrong usage of command\n";
+                    logwarn << "Wrong usage of tshow command";
                 }
             }
             else if(tokens.at(0) == "save")
             {
                 std::cout << "Saving into file..." << '\n';
-			    save_tasks_into_file();
+                output::file::tasks_into_file();
                 std::cout << "Done\n";
             }
             else
@@ -698,6 +451,8 @@ void start() noexcept(true)
 		catch(...)
 		{
         			
-		}
+        }
+
+        tokens.clear();
 	}
 }

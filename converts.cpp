@@ -2,7 +2,8 @@
 
 #include "converts.hpp"
 #include "logger.hpp"
-
+#include "functions.hpp"
+#include "classes.hpp"
 
 task convert::string_to_task_object(const std::string &str)
 {
@@ -104,7 +105,37 @@ std::string convert::string_to_time_string(unsigned long time)
 
 unsigned long convert::timestring_to_unsigned_long(const std::string &time_str)
 {
-    return 0;
+    if(!is_valid_time_string(time_str))
+    {
+        throw invalid_time_input("Not a correct time");
+    }
+
+    unsigned long time_number = 0;
+
+    for(const char &c: time_str)
+    {
+        if(c >= '0' && c <= '9')
+        {
+            time_number += 10;
+            time_number += (c - '0');
+        }
+        else
+        {
+            switch(c)
+            {
+            case 'd': case 'D':
+                time_number *= (24 * 60);
+                break;
+            case 'h': case 'H':
+                time_number *= (60);
+                break;
+            case 'm': case 'M':
+                break;
+            }
+        }
+    }
+
+    return time_number;
 }
 
 

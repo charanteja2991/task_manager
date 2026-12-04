@@ -328,3 +328,269 @@ bool input::file::tasks_into_containers() noexcept(true)
 
 
 /*****************************************************************************************************************/
+
+
+
+
+
+bool output::file::tasks_into_file()
+{
+    loginfo << "Function start";
+    std::ofstream tasks_file_writer("tasks.txt");
+
+    for(std::shared_ptr<task> &ptr: VEC_tasks)
+    {
+        std::string data = "";
+
+        data += (ptr->title + '|'
+             + ptr->description + '|'
+             + std::to_string(ptr->time_needed) + '|'
+             + std::to_string(ptr->priority) + '|'
+             + std::to_string(ptr->completed) + '|');
+
+        for(const std::string &s: ptr->keywords)
+        {
+            data += (s + ',');
+        }
+        data.resize(data.size()-1);
+
+        tasks_file_writer << data << '\n';
+    }
+
+    loginfo << "function end";
+    return true;
+
+}
+
+
+
+
+
+/*******************************************************************************************************************/
+
+
+
+
+
+void output::display::tasks(std::vector<std::shared_ptr<task>> &temp, int iterate) noexcept(true)
+{
+    loginfo << "function start";
+    std::cout << "\n======================================================================================================\n\n";
+    /************************** temporary code START ********************************/
+    for(int i = 0; i < temp.size() && i < iterate; i++)
+    {
+        std::cout << temp[i]->title << "    "
+                  << temp[i]->description << "    "
+                  << convert::string_to_time_string(temp[i]->time_needed) << "    "
+                  << temp[i]->priority << '\n';
+    }
+    /************************** temporary code END ********************************/
+    std::cout << "\n======================================================================================================\n";
+
+    loginfo << "function end";
+}
+
+
+
+
+
+void output::display::tasks(std::vector<std::shared_ptr<task>> &temp, unsigned long from_index, unsigned long to_index) noexcept(true)
+{
+    loginfo << "function start";
+
+    if(from_index > to_index)
+    {
+        for(auto index = from_index; index >= to_index; index--)
+        {
+            std::cout << temp[index]->title << "    "
+                      << temp[index]->description << "    "
+                      << convert::string_to_time_string(temp[index]->time_needed) << "    "
+                      << temp[index]->priority << '\n';
+        }
+    }
+    else // (to_index <= from_index)
+    {
+         for(auto index = to_index; index <= from_index; index++)
+        {
+            std::cout << temp[index]->title << "    "
+                      << temp[index]->description << "    "
+                      << convert::string_to_time_string(temp[index]->time_needed) << "    "
+                      << temp[index]->priority << '\n';
+        }
+    }
+
+    loginfo << "function end";
+}
+
+
+
+
+
+/*****************************************************************************************************************/
+
+
+
+
+
+int get_index (std::vector<std::shared_ptr<task>> &container, unsigned long number, const char arg)
+{
+    int startindex = 0, endindex = container.size()-1, midindex = 0;
+
+    if(arg == 'p' || arg == 'P')
+    {
+        // this loops locates where should the object be inserted...
+        while(startindex < endindex)
+        {
+            midindex = startindex + (endindex - startindex) / 2;
+
+            if(container[midindex]->priority > number)
+            {
+                endindex = midindex - 1;
+            }
+            else if(container[midindex]->priority < number)
+            {
+                startindex = midindex + 1;
+            }
+            else
+            {
+                while(container[midindex]->priority == number)
+                {
+                    midindex--;
+                }
+                break;
+            }
+        }
+    }
+    else if(arg == 't' || arg == 'T')
+    {
+        // this loops locates where should the object be inserted...
+        while(startindex < endindex)
+        {
+            midindex = startindex + (endindex - startindex) / 2;
+
+            if(container[midindex]->time_needed > number)
+            {
+                endindex = midindex - 1;
+            }
+            else if(container[midindex]->time_needed < number)
+            {
+                startindex = midindex + 1;
+            }
+            else
+            {
+                while(container[midindex]->time_needed == number)
+                {
+                    midindex--;
+                }
+                break;
+            }
+        }
+    }
+
+    return midindex + 1;
+}
+
+
+
+
+
+/*****************************************************************************************************************/
+
+
+
+
+
+void output::display::pshow(std::vector<std::string> &tokens)
+{
+    loginfo << "function start";
+
+    unsigned long from_number = 0, to_number = 0;
+
+    try
+    {
+        from_number = std::stoul(tokens.at(1));
+
+        if(tokens.at(2) == "+")
+        {
+            output::display::tasks(VEC_task_priority,
+                                   get_index(VEC_task_priority, from_number, 'p'),
+                                   VEC_task_priority.size()-1);
+        }
+        else if(tokens.at(2) == "-")
+        {
+            output::display::tasks(VEC_task_priority,
+                                   get_index(VEC_task_priority, from_number, 'p'),
+                                   0);
+        }
+        else
+        {
+            to_number = std::stoul(tokens.at(2)) + 1;
+            output::display::tasks(VEC_task_priority,
+                                   get_index(VEC_task_priority, from_number, 'p'),
+                                   get_index(VEC_task_priority, to_number, 'p'));
+        }
+    }
+    catch (...)
+    {
+        std::cerr << "Not a valid priority number\n";
+        logwarn << "Not a valid priority number";
+    }
+
+    loginfo << "function end";
+}
+
+
+
+
+
+/*****************************************************************************************************************/
+
+
+
+
+
+void output::display::tshow(std::vector<std::string> &tokens)
+{
+    loginfo << "function start";
+
+    unsigned long from_number = 0, to_number = 0;
+
+    try
+    {
+        from_number = convert::timestring_to_unsigned_long(tokens.at(1));
+
+        if(tokens.at(2) == "+")
+        {
+            output::display::tasks(VEC_task_time,
+                                   get_index(VEC_task_time, from_number, 't'),
+                                   VEC_task_time.size()-1);
+        }
+        else if(tokens.at(2) == "-")
+        {
+            output::display::tasks(VEC_task_time,
+                                   get_index(VEC_task_time, from_number, 't'),
+                                   0);
+        }
+        else
+        {
+            to_number = convert::timestring_to_unsigned_long(tokens.at(2));
+            output::display::tasks(VEC_task_time,
+                                   get_index(VEC_task_time, from_number, 't'),
+                                   get_index(VEC_task_time, to_number, 't'));
+        }
+    }
+    catch (...)
+    {
+        std::cerr << "Not a valid time\n";
+        logwarn << "Not a valid time string";
+    }
+
+    loginfo << "function end";
+}
+
+
+
+
+
+/*****************************************************************************************************************/
+

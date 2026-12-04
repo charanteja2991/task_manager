@@ -2,10 +2,14 @@
 
 // io.hpp
 
+#include "classes.hpp"
+
 #include <unordered_set>
 #include <vector>
 #include <string>
+#include <memory>
 
+int get_index (std::vector<std::shared_ptr<task>>&, unsigned long, const char); // for pshow and tshow functions only, not for others
 
 namespace input
 {
@@ -19,5 +23,22 @@ namespace input
     namespace file
     {
         bool tasks_into_containers() noexcept(true);
+    }
+}
+
+namespace output
+{
+    namespace display
+    {
+        void range(std::vector<std::string>&);
+        void tasks(std::vector<std::shared_ptr<task>>&, int iterate = 10) noexcept(true);
+        void tasks(std::vector<std::shared_ptr<task>>&, unsigned long, unsigned long) noexcept(true);
+
+        void pshow(std::vector<std::string>&);
+        void tshow(std::vector<std::string>&);
+    }
+    namespace file
+    {
+        bool tasks_into_file();
     }
 }

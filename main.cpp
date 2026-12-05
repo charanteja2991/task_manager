@@ -4,3 +4,4 @@ int main()
 {
     start(); // in functions.cpp
 }
+// lalalalalalalala

@@ -256,8 +256,8 @@ void create_new_task(const std::vector<std::string> &tokens)
         // Task description input
         if(tokens.size() <= 2)
         {
-	    	std::cout << "Task Description: ";
-    		std::getline(std::cin, new_task.description);
+            std::cout << "Task Description: ";
+            std::getline(std::cin, new_task.description);
         }
         else
         {
@@ -267,7 +267,7 @@ void create_new_task(const std::vector<std::string> &tokens)
         // Task time_needed input
         if(tokens.size() <= 3)
         {
-	    	std::cout << "Time needed to complete this task(XdXhXm): ";
+            std::cout << "Time needed to complete this task(XdXhXm): ";
             new_task.time_needed = input::user::string_to_time();
         }
         else
@@ -287,7 +287,11 @@ void create_new_task(const std::vector<std::string> &tokens)
         if(tokens.size() <= 4)
         {
             std::cout << "Priority of this task compared to other tasks (0 < priority <= 10): ";
-    		std::cin >> new_task.priority;
+            std::cin >> new_task.priority;
+            if(new_task.priority > 10)
+            {
+                new_task.priority = 10;
+            }
         }
         else
         {

@@ -304,14 +304,24 @@ bool input::file::tasks_into_containers() noexcept(true)
     std::thread priority_sort_thread(
         []()
         {
-            std::sort(VEC_task_priority.begin(), VEC_task_priority.end());
+            std::sort(VEC_task_priority.begin(), VEC_task_priority.end(),
+                [](std::shared_ptr<task> a, std::shared_ptr<task> b)
+                {
+                    return a->priority < b->priority;
+                }
+            );
         }
     );
     
     std::thread time_sort_thread(
         []()
         {
-            std::sort(VEC_task_time.begin(), VEC_task_time.end());
+            std::sort(VEC_task_time.begin(), VEC_task_time.end(),
+                [](std::shared_ptr<task> a, std::shared_ptr<task> b)
+                {
+                    return a->time_needed < b->time_needed;
+                }
+            );
         }
     );
     
@@ -394,13 +404,13 @@ void output::display::tasks(std::vector<std::shared_ptr<task>> &temp, int iterat
 
 
 
-void output::display::tasks(std::vector<std::shared_ptr<task>> &temp, unsigned long from_index, unsigned long to_index) noexcept(true)
+void output::display::tasks(std::vector<std::shared_ptr<task>> &temp, long from_index, long to_index) noexcept(true)
 {
     loginfo << "function start";
 
     if(from_index > to_index)
     {
-        for(auto index = from_index; index >= to_index; index--)
+        for(long index = from_index; index >= to_index; index--)
         {
             std::cout << temp[index]->title << "    "
                       << temp[index]->description << "    "
@@ -410,7 +420,7 @@ void output::display::tasks(std::vector<std::shared_ptr<task>> &temp, unsigned l
     }
     else // (to_index <= from_index)
     {
-         for(auto index = to_index; index <= from_index; index++)
+         for(long index = from_index; index <= to_index; index++)
         {
             std::cout << temp[index]->title << "    "
                       << temp[index]->description << "    "
@@ -435,6 +445,8 @@ void output::display::tasks(std::vector<std::shared_ptr<task>> &temp, unsigned l
 int get_index (std::vector<std::shared_ptr<task>> &container, unsigned long number, const char arg)
 {
     int startindex = 0, endindex = container.size()-1, midindex = 0;
+    bool zero_reach = false;
+
 
     if(arg == 'p' || arg == 'P')
     {
@@ -455,6 +467,11 @@ int get_index (std::vector<std::shared_ptr<task>> &container, unsigned long numb
             {
                 while(container[midindex]->priority == number)
                 {
+                    if(midindex == 0)
+                    {
+                        zero_reach = true;
+                        break;
+                    }
                     midindex--;
                 }
                 break;
@@ -478,7 +495,7 @@ int get_index (std::vector<std::shared_ptr<task>> &container, unsigned long numb
             }
             else
             {
-                while(container[midindex]->time_needed == number)
+                while(container[midindex]->time_needed == number && midindex > 0)
                 {
                     midindex--;
                 }
@@ -487,7 +504,7 @@ int get_index (std::vector<std::shared_ptr<task>> &container, unsigned long numb
         }
     }
 
-    return midindex + 1;
+    return zero_reach ? midindex : midindex + 1;
 }
 
 
@@ -519,12 +536,26 @@ void output::display::pshow(std::vector<std::string> &tokens)
         else if(tokens.at(2) == "-")
         {
             output::display::tasks(VEC_task_priority,
-                                   get_index(VEC_task_priority, from_number, 'p'),
+                                   get_index(VEC_task_priority, from_number + 1, 'p') - 1,
                                    0);
         }
         else
         {
-            to_number = std::stoul(tokens.at(2)) + 1;
+            to_number = std::stoul(tokens.at(2));
+
+            // this is bcuz get_index returns the number first time encountered in the vector...
+            // this is fine for the from_number, but will be problematic for to_number...
+            // so we increase to_number by 1 so that it would go to first encounterd index of to_number+1
+            if(from_number > to_number)
+            {
+                from_number++;
+            }
+            // same as above... but for from_number
+            else if(to_number >= from_number)
+            {
+                to_number++;
+            }
+
             output::display::tasks(VEC_task_priority,
                                    get_index(VEC_task_priority, from_number, 'p'),
                                    get_index(VEC_task_priority, to_number, 'p'));
@@ -557,7 +588,7 @@ void output::display::tshow(std::vector<std::string> &tokens)
 
     try
     {
-        from_number = convert::timestring_to_unsigned_long(tokens.at(1));
+        from_number = std::stoul(tokens.at(1));
 
         if(tokens.at(2) == "+")
         {
@@ -568,12 +599,26 @@ void output::display::tshow(std::vector<std::string> &tokens)
         else if(tokens.at(2) == "-")
         {
             output::display::tasks(VEC_task_time,
-                                   get_index(VEC_task_time, from_number, 't'),
+                                   get_index(VEC_task_time, from_number + 1, 't') - 1,
                                    0);
         }
         else
         {
-            to_number = convert::timestring_to_unsigned_long(tokens.at(2));
+            to_number = std::stoul(tokens.at(2));
+
+            // this is bcuz get_index returns the number first time encountered in the vector...
+            // this is fine for the from_number, but will be problematic for to_number...
+            // so we increase to_number by 1 so that it would go to first encounterd index of to_number+1
+            if(from_number > to_number)
+            {
+                from_number++;
+            }
+            // same as above... but for from_number
+            else if(to_number >= from_number)
+            {
+                to_number++;
+            }
+
             output::display::tasks(VEC_task_time,
                                    get_index(VEC_task_time, from_number, 't'),
                                    get_index(VEC_task_time, to_number, 't'));

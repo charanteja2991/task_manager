@@ -32,7 +32,7 @@ namespace output
     {
         void range(std::vector<std::string>&);
         void tasks(std::vector<std::shared_ptr<task>>&, int iterate = 10) noexcept(true);
-        void tasks(std::vector<std::shared_ptr<task>>&, unsigned long, unsigned long) noexcept(true);
+        void tasks(std::vector<std::shared_ptr<task>>&, long, long) noexcept(true);
 
         void pshow(std::vector<std::string>&);
         void tshow(std::vector<std::string>&);

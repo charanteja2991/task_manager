@@ -14,7 +14,7 @@ task convert::string_to_task_object(const std::string &str)
 
     for(const char &c: str)
     {
-        if(c == '|' || c == ',')
+        if(c == '|' || c == ',' && where == 5) // 'where' is so that in description, when we use commas, it doesnt increase... so only when , detected and where is at 5, this exectues.
         {
             switch(where)
             {

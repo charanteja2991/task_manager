@@ -279,7 +279,7 @@ bool input::file::tasks_into_containers() noexcept(true)
         std::cerr << "No Tasks found\n";
         loginfo << "function end";
         return false;
-    }	
+    }
     
     std::string STR_line;
 

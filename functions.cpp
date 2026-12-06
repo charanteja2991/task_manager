@@ -396,7 +396,7 @@ void start() noexcept(true)
 
                 std::cout << "Couldn't save into file..\n";
             }
-            else if(tokens.at(0) == "pshow")
+            else if(tokens.at(0) == "pshow" || tokens.at(0) == "showp")
             {
                 if(tokens.size() == 3)
                 {
@@ -408,7 +408,7 @@ void start() noexcept(true)
                     logwarn << "Wrong usage of pshow command";
                 }
             }
-            else if(tokens.at(0) == "tshow")
+            else if(tokens.at(0) == "tshow" || tokens.at(0) == "showt")
             {
                 if(tokens.size() == 3)
                 {

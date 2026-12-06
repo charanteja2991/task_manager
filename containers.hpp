@@ -1,0 +1,18 @@
+#pragma once
+
+#include "classes.hpp"
+
+#include <memory>
+#include <vector>
+#include <unordered_map>
+
+// this is where all the main tasks addresses are lived.
+extern std::vector<std::shared_ptr<task>> VEC_tasks;
+
+// these sort pointers according to priority and time
+extern std::vector<std::shared_ptr<task>>
+    VEC_task_priority,
+    VEC_task_time;
+
+// hash map for string : *tasks that makes searching easy through keywords
+extern std::unordered_map<std::string, std::vector<std::shared_ptr<task>>> UOMAP_global_keywords;

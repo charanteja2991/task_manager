@@ -2,10 +2,11 @@
 // io.cpp
 
 #include "io.hpp"
+
 #include "logger.hpp"
 #include "classes.hpp" // for task class and exceptions that also includes logger.cpp
 #include "converts.hpp"
-#include "functions.hpp" // for global variables
+#include "containers.hpp" // for global variables
 
 
 #include <iostream>
@@ -15,16 +16,7 @@
 #include <unordered_map>
 #include <algorithm>
 
-// this is where all the main tasks addresses are lived.
-extern std::vector<std::shared_ptr<task>> VEC_tasks; 
 
-// these sort pointers according to priority and time
-extern std::vector<std::shared_ptr<task>> 
-VEC_task_priority,
-VEC_task_time;
-
-// hash map for string : *tasks that makes searching easy through keywords
-extern std::unordered_map<std::string, std::vector<std::shared_ptr<task>>> UOMAP_global_keywords;
 
 
 
@@ -272,7 +264,7 @@ bool input::file::tasks_into_containers() noexcept(true)
     loginfo << "function start";
     // opening tasks.txt file
     std::ifstream tasks_file_reader("tasks.txt");
-    
+
     // if opened file doesnt open, this function returns false
     if(!tasks_file_reader.is_open())
     {

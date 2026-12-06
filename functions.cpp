@@ -2,40 +2,19 @@
 
 #include "functions.hpp"
 
-#include "io.hpp"
-#include "classes.hpp"
-#include "logger.hpp"
+#include "io.hpp" 			// for input outputs
+#include "classes.hpp" 		// for task class and exceptions
+#include "logger.hpp" 		// for logs
+#include "containers.hpp" 	// for global variables
 
-#include <fstream>
-#include <iostream>
+#include <fstream>		    // for ifstream for help command
+#include <iostream>			// for cerr
 #include <string>
 #include <sys/types.h>
 #include <vector>
-#include <unordered_map>
 #include <memory>
 #include <thread>
-//#include <utility>
 
-
-
-
-
-// this is where all the main tasks addresses are lived.
-std::vector<std::shared_ptr<task>> VEC_tasks; 
-
-// these sort pointers according to priority and time
-std::vector<std::shared_ptr<task>> 
-	VEC_task_priority,
-	VEC_task_time;
-
-// hash map for string : *tasks that makes searching easy through keywords
-std::unordered_map<std::string, std::vector<std::shared_ptr<task>>> UOMAP_global_keywords;
-
-
-
-
-
-/*****************************************************************************************************************/
 
 
 

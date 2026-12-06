@@ -445,7 +445,6 @@ void output::display::tasks(std::vector<std::shared_ptr<task>> &temp, long from_
 int get_index (std::vector<std::shared_ptr<task>> &container, unsigned long number, const char arg)
 {
     int startindex = 0, endindex = container.size()-1, midindex = 0;
-    bool zero_reach = false;
 
 
     if(arg == 'p' || arg == 'P')
@@ -465,13 +464,8 @@ int get_index (std::vector<std::shared_ptr<task>> &container, unsigned long numb
             }
             else
             {
-                while(container[midindex]->priority == number)
+                while(container[midindex]->priority == number && midindex > 0)
                 {
-                    if(midindex == 0)
-                    {
-                        zero_reach = true;
-                        break;
-                    }
                     midindex--;
                 }
                 break;
@@ -504,7 +498,7 @@ int get_index (std::vector<std::shared_ptr<task>> &container, unsigned long numb
         }
     }
 
-    return zero_reach ? midindex : midindex + 1;
+    return midindex;
 }
 
 
@@ -530,13 +524,13 @@ void output::display::pshow(std::vector<std::string> &tokens)
         if(tokens.at(2) == "+")
         {
             output::display::tasks(VEC_task_priority,
-                                   get_index(VEC_task_priority, from_number, 'p'),
+                                   get_index(VEC_task_priority, from_number, 'p') + 1, //  + 1 bcuz returned index is one before the requied index...
                                    VEC_task_priority.size()-1);
         }
         else if(tokens.at(2) == "-")
         {
             output::display::tasks(VEC_task_priority,
-                                   get_index(VEC_task_priority, from_number + 1, 'p') - 1,
+                                   get_index(VEC_task_priority, from_number + 1, 'p'),
                                    0);
         }
         else

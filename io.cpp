@@ -288,6 +288,9 @@ bool input::file::tasks_into_containers() noexcept(true)
 
         UOMAP_task_title[task_obj.title] = VEC_tasks.back();
 
+        // searching by name goes easy...
+        UOMAP_global_keywords[task_obj.title].push_back(VEC_tasks.back());
+
         task_obj.completed ?
             VEC_task_completed.push_back(VEC_tasks.back()) :
             VEC_task_not_completed.push_back(VEC_tasks.back());
@@ -382,10 +385,28 @@ bool output::file::tasks_into_file()
 
 
 
-void output::display::tasks(std::vector<std::shared_ptr<task>> &temp, int iterate) noexcept(true)
+void output::display::tasks(std::vector<std::shared_ptr<task>> &temp, int iterate, const std::string &message) noexcept(true)
 {
     loginfo << "function start";
-    std::cout << "\n======================================================================================================\n\n";
+    //std::cout << "\n======================================================================================================\n\n";
+
+    std::cout << '\n';
+
+    for(int i = 0; i <= 100 - message.size(); i++)
+    {
+        if(i == (100 - message.size()) / 2)
+        {
+            std::cout << "  " << message << "  ";
+        }
+        else
+        {
+            std::cout << "-";
+        }
+    }
+
+    std::cout << "\n\n";
+
+
     /************************** temporary code START ********************************/
     for(int i = 0; i < temp.size() && i < iterate; i++)
     {
@@ -395,8 +416,13 @@ void output::display::tasks(std::vector<std::shared_ptr<task>> &temp, int iterat
                   << temp[i]->priority << '\n';
     }
     /************************** temporary code END ********************************/
-    std::cout << "\n======================================================================================================\n";
 
+    std::cout << '\n';
+    for(int i = 0; i < 104; i++)
+    {
+        std::cout << "-";
+    }
+    std::cout << '\n';
     loginfo << "function end";
 }
 
@@ -404,9 +430,26 @@ void output::display::tasks(std::vector<std::shared_ptr<task>> &temp, int iterat
 
 
 
-void output::display::tasks(std::vector<std::shared_ptr<task>> &temp, long from_index, long to_index) noexcept(true)
+void output::display::tasks(std::vector<std::shared_ptr<task>> &temp, long from_index, long to_index, const std::string &message) noexcept(true)
 {
     loginfo << "function start";
+
+    std::cout << '\n';
+
+    for(int i = 0; i <= 100 - message.size(); i++)
+    {
+        if(i == (100 - message.size()) / 2)
+        {
+            std::cout << "  " << message << "  ";
+        }
+        else
+        {
+            std::cout << "-";
+        }
+    }
+
+    std::cout << "\n\n";
+
 
     if(from_index > to_index)
     {
@@ -429,6 +472,13 @@ void output::display::tasks(std::vector<std::shared_ptr<task>> &temp, long from_
         }
     }
 
+
+    std::cout << '\n';
+    for(int i = 0; i < 104; i++)
+    {
+        std::cout << "-";
+    }
+    std::cout << '\n';
     loginfo << "function end";
 }
 
@@ -525,13 +575,15 @@ void output::display::pshow(std::vector<std::string> &tokens)
         {
             output::display::tasks(VEC_task_priority,
                                    get_index(VEC_task_priority, from_number, 'p') + 1, //  + 1 bcuz returned index is one before the requied index...
-                                   VEC_task_priority.size()-1);
+                                   VEC_task_priority.size()-1,
+                                   "PRIORITY");
         }
         else if(tokens.at(2) == "-")
         {
             output::display::tasks(VEC_task_priority,
                                    get_index(VEC_task_priority, from_number + 1, 'p'),
-                                   0);
+                                   0,
+                                   "PRIORITY");
         }
         else
         {

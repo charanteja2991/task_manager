@@ -9,7 +9,7 @@
 #include <string>
 #include <memory>
 
-int get_index (std::vector<std::shared_ptr<task>>&, unsigned long, const char); // for pshow and tshow functions only, not for others
+int get_index (std::vector<std::shared_ptr<task>> &, unsigned long, const char); // for pshow and tshow functions only, not for others
 
 namespace input
 {
@@ -30,12 +30,12 @@ namespace output
 {
     namespace display
     {
-        void range(std::vector<std::string>&);
-        void tasks(std::vector<std::shared_ptr<task>>&, int iterate = 10) noexcept(true);
-        void tasks(std::vector<std::shared_ptr<task>>&, long, long) noexcept(true);
+        void range(std::vector<std::string> &);
+        void tasks(std::vector<std::shared_ptr<task>> &, int iterate = 10, const std::string &message = "TASKS") noexcept(true);
+        void tasks(std::vector<std::shared_ptr<task>> &, long, long, const std::string &message = "TASKS") noexcept(true);
 
-        void pshow(std::vector<std::string>&);
-        void tshow(std::vector<std::string>&);
+        void pshow(std::vector<std::string> &);
+        void tshow(std::vector<std::string> &);
     }
     namespace file
     {

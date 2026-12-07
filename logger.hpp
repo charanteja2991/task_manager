@@ -18,7 +18,7 @@ class logger
     std::string get_current_time_stamp();
 public:
 
-    logger(std::ofstream&, char, const std::string&, int, const std::string&);
+    logger(std::ofstream &, char, const std::string &, int, const std::string &);
     
     template <typename data_type>
     logger& operator << (const data_type &data)

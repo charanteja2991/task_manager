@@ -10,15 +10,14 @@
 #include <fstream>		    // for ifstream for help command
 #include <iostream>			// for cerr
 #include <string>
-#include <sys/types.h>
 #include <vector>
 #include <memory>
 #include <thread>
 
 void test()
 {
-    output::display::tasks(VEC_task_completed, VEC_task_completed.size());
-    output::display::tasks(VEC_task_not_completed, VEC_task_not_completed.size());
+//    output::display::tasks(VEC_task_completed, VEC_task_completed.size());
+//    output::display::tasks(VEC_task_not_completed, VEC_task_not_completed.size());
 }
 
 
@@ -146,7 +145,7 @@ void find_task_and_display(std::vector<std::string> &tokens)
 {
     for(int index = 1; index < tokens.size(); index++)
     {
-        output::display::tasks(UOMAP_global_keywords[tokens[index]], UOMAP_global_keywords[tokens[index]].size());
+        output::display::tasks(UOMAP_global_keywords[tokens[index]], UOMAP_global_keywords[tokens[index]].size(), tokens[index]);
     }
 }
 
@@ -230,6 +229,9 @@ void add_task_to_containers(task new_task)
         VEC_task_not_completed.push_back(VEC_tasks.back());
 
     UOMAP_task_title[new_task.title] = VEC_tasks.back();
+
+    // searching by name goes easy...
+    UOMAP_global_keywords[new_task.title].push_back(VEC_tasks.back());
 
     for(const std::string &s: new_task.keywords)
     {
@@ -380,6 +382,32 @@ void create_new_task(const std::vector<std::string> &tokens)
 
 
 
+void mark_task_as_done(std::vector<std::string> &tokens)
+{
+    for(int index = 1; index < tokens.size(); index++)
+    {
+        if(UOMAP_global_keywords.find(tokens[index]) != UOMAP_global_keywords.end())
+        {
+            UOMAP_task_title[tokens[index]]->completed = true
+            std::cout << "Marked " << tokens[index] << " as COMPLETED";
+        }
+        else
+        {
+            std::cerr << "No tasks found for " << tokens[index] << '\n'; 
+        }
+    }
+}
+
+
+
+
+
+/*****************************************************************************************************************/
+
+
+
+
+
 void start() noexcept(true)
 {
 
@@ -389,7 +417,7 @@ void start() noexcept(true)
 	// loads task objects into VEC_task, VEC_task_priority, VEC_task_time, UOMAP_global_keywords
 	if(input::file::tasks_into_containers())
     {
-        output::display::tasks(VEC_task_not_completed);
+        output::display::tasks(VEC_task_not_completed, 10, "INCOMPLETE");
     }
 	else 
 	{
@@ -406,12 +434,13 @@ void start() noexcept(true)
 				create_new_task(tokens);
 				tokens.clear();
 			}
-			else if (tokens.at(0) == "listall")
+            else if (tokens.at(0) == "listall" || tokens.at(0) == "showall")
 			{
 				// shows tasks through priority till its end (thats why VEC_task_priority.size() is given)
 				// else only 10 tasks will be printed
-                output::display::tasks(VEC_task_priority, VEC_task_priority.size());
-			}
+                output::display::tasks(VEC_task_not_completed, VEC_task_not_completed.size(), "INCOMPLETE");
+                output::display::tasks(VEC_task_completed, VEC_task_completed.size(), "COMPLETED");
+            }
 			else if (tokens.at(0) == "random")
 			{
 
@@ -487,6 +516,18 @@ void start() noexcept(true)
                 {
                     std::cerr << "Needs Keywords to find the task...\n";
                     logwarn << "no keywords are given";
+                }
+            }
+            else if(tokens.at(0) == "completed" || tokens.at(0) == "done")
+            {
+                if(tokens.size() > 1)
+                {
+                    mark_task_as_done(tokens);
+                }
+                else
+                {
+                    std::cerr << "Where are the tasks?\n";
+                    logwarn << "No tasks given";
                 }
             }
             ///////////////////////////////////

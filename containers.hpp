@@ -13,7 +13,8 @@ extern std::vector<std::shared_ptr<task>> VEC_tasks;
 extern std::vector<std::shared_ptr<task>>
     VEC_task_priority,
     VEC_task_time,
-    VEC_task_completed;
+    VEC_task_completed,
+    VEC_task_not_completed;
 
 // hash map for string : vector<*tasks> that makes searching easy through keywords
 extern std::unordered_map<std::string, std::vector<std::shared_ptr<task>>> UOMAP_global_keywords;

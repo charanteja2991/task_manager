@@ -15,6 +15,12 @@
 #include <memory>
 #include <thread>
 
+void test()
+{
+    output::display::tasks(VEC_task_completed, VEC_task_completed.size());
+    output::display::tasks(VEC_task_not_completed, VEC_task_not_completed.size());
+}
+
 
 
 
@@ -201,6 +207,15 @@ void add_task_to_containers(task new_task)
     priority_insert_thread.join();
     time_insert_thread.join();
 
+    new_task.completed ?
+        VEC_task_completed.push_back(VEC_tasks.back()):
+        VEC_task_not_completed.push_back(VEC_tasks.back());
+
+    for(const std::string &s: new_task.keywords)
+    {
+        UOMAP_global_keywords[s].push_back(VEC_tasks.back());
+    }
+
     loginfo << "function end";
 }
 
@@ -217,18 +232,34 @@ void add_task_to_containers(task new_task)
 void create_new_task(const std::vector<std::string> &tokens)
 {
     loginfo << "function start";
+
     task new_task;
 
 	try
-	{
+    {
         // Task title input 
         if(tokens.size() <= 1)
         {
 		    std::cout << "Task Title: ";
-		    std::getline(std::cin, new_task.title);
+            std::getline(std::cin, new_task.title);
+
+            if(UOMAP_task_title.find(tokens.at(1)) != UOMAP_task_title.end())
+            {
+                std::cout << "A task already exists with that title\n";
+                logwarn << "Existing task title entered.... returning";
+                loginfo << "function end";
+                return;
+            }
         }
         else
         {
+            if(UOMAP_task_title.find(tokens.at(1)) != UOMAP_task_title.end())
+            {
+                std::cout << "A task already exists with that title\n";
+                logwarn << "Existing task title entered.... returning";
+                loginfo << "function end";
+                return;
+            }
             new_task.title = tokens.at(1);
         }
 
@@ -338,7 +369,7 @@ void start() noexcept(true)
 	// loads task objects into VEC_task, VEC_task_priority, VEC_task_time, UOMAP_global_keywords
 	if(input::file::tasks_into_containers())
     {
-        output::display::tasks(VEC_task_time);
+        output::display::tasks(VEC_task_not_completed);
     }
 	else 
 	{
@@ -426,6 +457,12 @@ void start() noexcept(true)
                 output::file::tasks_into_file();
                 std::cout << "Done\n";
             }
+            ///////////////////////////////////
+            else if(tokens.at(0) == "test")
+            {
+                test();
+            }
+            //////////////////////////////////
             else
 			{
 				std::cerr << "Unknown command: " << tokens[0] << '\n';

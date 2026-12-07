@@ -284,6 +284,13 @@ bool input::file::tasks_into_containers() noexcept(true)
         VEC_tasks.push_back(std::make_shared<task>(task_obj)); // -------------------[]
         VEC_task_priority.push_back(VEC_tasks.back()); // __________________________/
         VEC_task_time.push_back(VEC_tasks.back()); // _____________________________/
+
+        UOMAP_task_title[task_obj.title] = VEC_tasks.back();
+
+        task_obj.completed ?
+            VEC_task_completed.push_back(VEC_tasks.back()) :
+            VEC_task_not_completed.push_back(VEC_tasks.back());
+
             
 
         // keywords to store in unordred map so that searching globally would be easy

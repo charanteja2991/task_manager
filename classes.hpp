@@ -17,7 +17,7 @@ struct task
     task(task&&) noexcept= default;
     
     task& operator= (const task&) = default;
-    task& operator= (task&&) noexcept= default;
+    task& operator= (task&&) noexcept = default;
 
     /************ default ctor & mtor END ****************/
 

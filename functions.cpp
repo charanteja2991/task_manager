@@ -211,6 +211,8 @@ void add_task_to_containers(task new_task)
         VEC_task_completed.push_back(VEC_tasks.back()):
         VEC_task_not_completed.push_back(VEC_tasks.back());
 
+    UOMAP_task_title[new_task.title] = VEC_tasks.back();
+
     for(const std::string &s: new_task.keywords)
     {
         UOMAP_global_keywords[s].push_back(VEC_tasks.back());
@@ -243,7 +245,7 @@ void create_new_task(const std::vector<std::string> &tokens)
 		    std::cout << "Task Title: ";
             std::getline(std::cin, new_task.title);
 
-            if(UOMAP_task_title.find(tokens.at(1)) != UOMAP_task_title.end())
+            if(UOMAP_task_title.find(new_task.title) != UOMAP_task_title.end())
             {
                 std::cout << "A task already exists with that title\n";
                 logwarn << "Existing task title entered.... returning";

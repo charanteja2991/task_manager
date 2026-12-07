@@ -142,6 +142,24 @@ bool is_valid_time_string(const std::string &time)
 
 
 
+void find_task_and_display(std::vector<std::string> &tokens)
+{
+    for(int index = 1; index < tokens.size(); index++)
+    {
+        output::display::tasks(UOMAP_global_keywords[tokens[index]], UOMAP_global_keywords[tokens[index]].size());
+    }
+}
+
+
+
+
+
+/***********************************************************************************************************************/
+
+
+
+
+
 void add_task_to_containers(task new_task)
 {
     loginfo << "function start";
@@ -458,6 +476,18 @@ void start() noexcept(true)
                 std::cout << "Saving into file..." << '\n';
                 output::file::tasks_into_file();
                 std::cout << "Done\n";
+            }
+            else if(tokens.at(0) == "find" || tokens.at(0) == "search")
+            {
+                if(tokens.size() > 1)
+                {
+                    find_task_and_display(tokens);
+                }
+                else
+                {
+                    std::cerr << "Needs Keywords to find the task...\n";
+                    logwarn << "no keywords are given";
+                }
             }
             ///////////////////////////////////
             else if(tokens.at(0) == "test")

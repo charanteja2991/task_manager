@@ -1,8 +1,2 @@
-a.out
-task_manager
-tasks.txt
-output/
-tmlog.log
-.qtcreator/
 build/
-CMakeLists.txt
+.qtcreator/

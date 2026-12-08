@@ -388,7 +388,7 @@ void mark_task_as_done(std::vector<std::string> &tokens)
     {
         if(UOMAP_global_keywords.find(tokens[index]) != UOMAP_global_keywords.end())
         {
-            UOMAP_task_title[tokens[index]]->completed = true
+            UOMAP_task_title[tokens[index]]->completed = true;
             std::cout << "Marked " << tokens[index] << " as COMPLETED";
         }
         else

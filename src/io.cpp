@@ -291,9 +291,14 @@ bool input::file::tasks_into_containers() noexcept(true)
         // searching by name goes easy...
         UOMAP_global_keywords[task_obj.title].push_back(VEC_tasks.back());
 
-        task_obj.completed ?
-            VEC_task_completed.push_back(VEC_tasks.back()) :
+        if(task_obj.completed)
+        {
+            VEC_task_completed.push_back(VEC_tasks.back());
+        }
+        else
+        {
             VEC_task_not_completed.push_back(VEC_tasks.back());
+        }
 
             
 

@@ -224,11 +224,16 @@ void add_task_to_containers(task new_task)
     priority_insert_thread.join();
     time_insert_thread.join();
 
-    new_task.completed ?
-        VEC_task_completed.push_back(VEC_tasks.back()):
+    if(new_task.completed)
+    {
+        VEC_task_completed.push_back(VEC_tasks.back());
+    }
+    else
+    {
         VEC_task_not_completed.push_back(VEC_tasks.back());
+    }
 
-    UOMAP_task_title[new_task.title] = VEC_tasks.back();
+UOMAP_task_title[new_task.title] = VEC_tasks.back();
 
     // searching by name goes easy...
     UOMAP_global_keywords[new_task.title].push_back(VEC_tasks.back());
@@ -388,7 +393,9 @@ void mark_task_as_done(std::vector<std::string> &tokens)
     {
         if(UOMAP_global_keywords.find(tokens[index]) != UOMAP_global_keywords.end())
         {
-            UOMAP_task_title[tokens[index]]->completed = true;
+            std::shared_ptr<task> task_ptr = UOMAP_task_title[tokens[index]];
+
+
             std::cout << "Marked " << tokens[index] << " as COMPLETED";
         }
         else

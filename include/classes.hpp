@@ -2,13 +2,15 @@
 
 #include <string>
 #include <unordered_set>
+#include <memory>
 
 struct task
 {
     std::string title, description;
     unsigned long time_needed, priority;
 	bool completed;
-	std::unordered_set<std::string> keywords;
+    std::unordered_set<std::string> keywords;
+    std::shared_ptr<std::shared_ptr<task>> ptr_completed, ptr_not_completed;
 
     /**************** default ctor & mtor START ****************/
 

@@ -294,10 +294,14 @@ bool input::file::tasks_into_containers() noexcept(true)
         if(task_obj.completed)
         {
             VEC_task_completed.push_back(VEC_tasks.back());
+            VEC_task_completed.back()->ptr_completed = &VEC_task_completed[VEC_task_completed.size() - 1];
+            VEC_task_completed.back()->ptr_not_completed = nullptr;
         }
         else
         {
             VEC_task_not_completed.push_back(VEC_tasks.back());
+            VEC_task_not_completed.back()->ptr_not_completed = &VEC_task_not_completed[VEC_task_not_completed.size() - 1];
+            VEC_task_not_completed.back()->ptr_completed = nullptr;
         }
 
             

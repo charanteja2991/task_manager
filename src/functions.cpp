@@ -227,10 +227,14 @@ void add_task_to_containers(task new_task)
     if(new_task.completed)
     {
         VEC_task_completed.push_back(VEC_tasks.back());
+        VEC_task_completed.back()->ptr_completed = &VEC_task_completed.back();
+        VEC_task_completed.back()->ptr_completed = nullptr;
     }
     else
     {
         VEC_task_not_completed.push_back(VEC_tasks.back());
+        VEC_task_not_completed.back()->ptr_not_completed = &VEC_task_not_completed.back();
+        VEC_task_not_completed.back()->ptr_completed = nullptr;
     }
 
 UOMAP_task_title[new_task.title] = VEC_tasks.back();
@@ -389,20 +393,29 @@ void create_new_task(const std::vector<std::string> &tokens)
 
 void mark_task_as_done(std::vector<std::string> &tokens)
 {
+    loginfo << "Function start";
     for(int index = 1; index < tokens.size(); index++)
     {
         if(UOMAP_global_keywords.find(tokens[index]) != UOMAP_global_keywords.end())
         {
             std::shared_ptr<task> task_ptr = UOMAP_task_title[tokens[index]];
 
+            task_ptr->completed = true;
+            VEC_task_completed.push_back(task_ptr);
+            task_ptr->ptr_completed = &VEC_task_completed[VEC_task_completed.size() - 1];
 
-            std::cout << "Marked " << tokens[index] << " as COMPLETED";
+            (task_ptr->ptr_not_completed)->reset();
+            task_ptr->ptr_not_completed = nullptr;
+
+            std::cout << "\nMarked " << tokens[index] << " as COMPLETED\n";
         }
         else
         {
             std::cerr << "No tasks found for " << tokens[index] << '\n'; 
         }
     }
+
+    loginfo << "function end";
 }
 
 

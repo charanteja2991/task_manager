@@ -10,7 +10,7 @@ struct task
     unsigned long time_needed, priority;
 	bool completed;
     std::unordered_set<std::string> keywords;
-    std::shared_ptr<std::shared_ptr<task>> ptr_completed, ptr_not_completed;
+    std::shared_ptr<task> *ptr_completed, *ptr_not_completed;
 
     /**************** default ctor & mtor START ****************/
 

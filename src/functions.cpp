@@ -221,15 +221,14 @@ void add_task_to_containers(task new_task)
     if (new_task.completed)
     {
         VEC_task_completed.push_back(VEC_tasks.back());
-        VEC_task_completed.back()->ptr_completed = &VEC_task_completed.back();
-        VEC_task_completed.back()->ptr_completed = nullptr;
+        VEC_task_completed.back()->completed_vec_index =
+            VEC_task_completed.size() - 1;
     }
     else
     {
         VEC_task_not_completed.push_back(VEC_tasks.back());
-        VEC_task_not_completed.back()->ptr_not_completed =
-            &VEC_task_not_completed.back();
-        VEC_task_not_completed.back()->ptr_completed = nullptr;
+        VEC_task_not_completed.back()->not_completed_vec_index =
+            VEC_task_not_completed.size() - 1;
     }
 
     UOMAP_task_title[new_task.title] = VEC_tasks.back();
@@ -380,25 +379,34 @@ void mark_task_as_done(std::vector<std::string> &tokens)
     loginfo << "Function start";
     for (int index = 1; index < tokens.size(); index++)
     {
-        if (UOMAP_global_keywords.find(tokens[index]) !=
+
+        if (UOMAP_global_keywords.find(tokens[index]) ==
             UOMAP_global_keywords.end())
         {
-            std::shared_ptr<task> task_ptr = UOMAP_task_title[tokens[index]];
-
-            task_ptr->completed = true;
-            VEC_task_completed.push_back(task_ptr);
-            task_ptr->ptr_completed =
-                &VEC_task_completed[VEC_task_completed.size() - 1];
-
-            (task_ptr->ptr_not_completed)->reset();
-            task_ptr->ptr_not_completed = nullptr;
-
-            std::cout << "\nMarked " << tokens[index] << " as COMPLETED\n";
-        }
-        else
-        {
             std::cerr << "No tasks found for " << tokens[index] << '\n';
+            continue;
         }
+
+        std::shared_ptr<task> task_ptr = UOMAP_task_title[tokens[index]];
+
+        if (task_ptr->completed)
+        {
+            std::cerr << task_ptr->title << " is already marked as completed\n";
+            continue;
+        }
+
+        task_ptr->completed = true;
+
+        // Crashes here... blunder line this is >:(
+        // VEC_task_not_completed[task_ptr->not_completed_vec_index].reset();
+        VEC_task_completed.push_back(task_ptr);
+        VEC_task_not_completed.erase(VEC_task_not_completed.begin() +
+                                     task_ptr->not_completed_vec_index);
+
+        task_ptr->completed_vec_index = VEC_task_completed.size() - 1;
+        task_ptr->not_completed_vec_index = 0;
+
+        std::cout << "\nMarked " << task_ptr->title << " as COMPLETED\n";
     }
 
     loginfo << "function end";

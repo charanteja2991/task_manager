@@ -285,16 +285,14 @@ bool input::file::tasks_into_containers() noexcept(true)
         if (task_obj.completed)
         {
             VEC_task_completed.push_back(VEC_tasks.back());
-            VEC_task_completed.back()->ptr_completed =
-                &VEC_task_completed[VEC_task_completed.size() - 1];
-            VEC_task_completed.back()->ptr_not_completed = nullptr;
+            VEC_tasks.back()->completed_vec_index =
+                VEC_task_completed.size() - 1;
         }
         else
         {
             VEC_task_not_completed.push_back(VEC_tasks.back());
-            VEC_task_not_completed.back()->ptr_not_completed =
-                &VEC_task_not_completed[VEC_task_not_completed.size() - 1];
-            VEC_task_not_completed.back()->ptr_completed = nullptr;
+            VEC_tasks.back()->not_completed_vec_index =
+                VEC_task_not_completed.size() - 1;
         }
 
         // keywords to store in unordred map so that searching globally would be

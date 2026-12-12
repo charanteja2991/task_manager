@@ -4,8 +4,9 @@
 
 #include "classes.hpp"    // for task class and exceptions
 #include "containers.hpp" // for global variables
-#include "io.hpp"         // for input outputs
-#include "logger.hpp"     // for logs
+#include "converts.hpp"
+#include "io.hpp"     // for input outputs
+#include "logger.hpp" // for logs
 
 #include <fstream>  // for ifstream for help command
 #include <iostream> // for cerr
@@ -149,13 +150,13 @@ void find_task_and_display(std::vector<std::string> &tokens)
 
 /***********************************************************************************************************************/
 
-void add_task_to_containers(task new_task)
+void add_task_to_containers(Task new_task)
 {
     loginfo << "function start";
     // this pushes into main vector, that is VEC_tasks....
-    VEC_tasks.push_back(std::make_shared<task>(new_task));
+    VEC_tasks.push_back(std::make_shared<Task>(new_task));
 
-    auto insert_task = [](std::vector<std::shared_ptr<task>> &container,
+    auto insert_task = [](std::vector<std::shared_ptr<Task>> &container,
                           const char arg) mutable
     {
         int startindex = 0, endindex = container.size() - 1, midindex = 0;
@@ -250,7 +251,7 @@ void create_new_task(const std::vector<std::string> &tokens)
 {
     loginfo << "function start";
 
-    task new_task;
+    Task new_task;
 
     try
     {
@@ -311,33 +312,29 @@ void create_new_task(const std::vector<std::string> &tokens)
             }
         }
 
+        std::string new_task_priority;
         // Task Priority input
         if (tokens.size() <= 4)
         {
             std::cout << "Priority of this task compared to other tasks (0 < "
                          "priority <= 10): ";
-            std::cin >> new_task.priority;
+            std::cin >> new_task_priority;
+        }
+        try
+        {
+            new_task.priority = tokens.size() <= 4
+                                    ? std::stoul(tokens.at(4))
+                                    : std::stoul(new_task_priority);
             if (new_task.priority > 10)
             {
                 new_task.priority = 10;
             }
         }
-        else
+        catch (...)
         {
-            try
-            {
-                new_task.priority = std::stoul(tokens.at(4));
-                if (new_task.priority > 10)
-                {
-                    new_task.priority = 10;
-                }
-            }
-            catch (...)
-            {
-                std::cerr << "Priority Should be a number 0 < and <= 10\n";
-                logwarn << "returning cuz priority is not a number";
-                return;
-            }
+            std::cerr << "Priority Should be a number 0 < and <= 10\n";
+            logwarn << "returning cuz priority is not a number";
+            return;
         }
 
         std::cout
@@ -383,30 +380,174 @@ void mark_task_as_done(std::vector<std::string> &tokens)
         if (UOMAP_global_keywords.find(tokens[index]) ==
             UOMAP_global_keywords.end())
         {
-            std::cerr << "No tasks found for " << tokens[index] << '\n';
+            std::cerr << "\nNo tasks found for " << tokens[index] << '\n';
             continue;
         }
 
-        std::shared_ptr<task> task_ptr = UOMAP_task_title[tokens[index]];
+        std::shared_ptr<Task> task_ptr = UOMAP_task_title[tokens[index]];
 
         if (task_ptr->completed)
         {
-            std::cerr << task_ptr->title << " is already marked as completed\n";
+            std::cerr << '\n'
+                      << task_ptr->title << " is already marked as completed\n";
             continue;
         }
 
         task_ptr->completed = true;
 
-        // Crashes here... blunder line this is >:(
-        // VEC_task_not_completed[task_ptr->not_completed_vec_index].reset();
+        VEC_task_not_completed[task_ptr->not_completed_vec_index].reset();
         VEC_task_completed.push_back(task_ptr);
-        VEC_task_not_completed.erase(VEC_task_not_completed.begin() +
-                                     task_ptr->not_completed_vec_index);
 
         task_ptr->completed_vec_index = VEC_task_completed.size() - 1;
         task_ptr->not_completed_vec_index = 0;
 
         std::cout << "\nMarked " << task_ptr->title << " as COMPLETED\n";
+    }
+
+    loginfo << "function end";
+}
+
+/*****************************************************************************************************************/
+
+void mark_task_as_undone(std::vector<std::string> &tokens)
+{
+    loginfo << "Function start";
+    for (int index = 1; index < tokens.size(); index++)
+    {
+
+        if (UOMAP_global_keywords.find(tokens[index]) ==
+            UOMAP_global_keywords.end())
+        {
+            std::cerr << "\nNo tasks found for " << tokens[index] << '\n';
+            continue;
+        }
+
+        std::shared_ptr<Task> task_ptr = UOMAP_task_title[tokens[index]];
+
+        if (!task_ptr->completed)
+        {
+            std::cerr << '\n'
+                      << task_ptr->title
+                      << " is already marked as NOT completed\n";
+            continue;
+        }
+
+        task_ptr->completed = false;
+
+        VEC_task_completed[task_ptr->completed_vec_index].reset();
+        VEC_task_not_completed.push_back(task_ptr);
+
+        task_ptr->not_completed_vec_index = VEC_task_not_completed.size() - 1;
+        task_ptr->completed_vec_index = 0;
+
+        std::cout << "\nMarked " << task_ptr->title << " as NOT COMPLETED\n";
+    }
+
+    loginfo << "function end";
+}
+
+/*****************************************************************************************************************/
+
+void edit_task(std::vector<std::string> &tokens)
+{
+    loginfo << "function start";
+
+    if (UOMAP_task_title.find(tokens.at(1)) == UOMAP_task_title.end())
+    {
+        std::cerr << "No task found with name " << tokens.at(1) << '\n';
+        logwarn << "task name not found, returning";
+        return;
+    }
+
+    std::shared_ptr<Task> task_ptr = UOMAP_task_title[tokens.at(1)];
+
+    if (tokens.at(2) == "title" || tokens.at(2) == "name")
+    {
+        std::cout << "Current Task Title: " << task_ptr->title
+                  << "\nNew Task Title: ";
+        std::cin >> task_ptr->title;
+
+        std::cout << "Changed the title\n";
+        loginfo << "returning";
+        return;
+    }
+    else if (tokens.at(2) == "desc" || tokens.at(2) == "description")
+    {
+        std::cout << "Current Task Description: " << task_ptr->description
+                  << "\nNew Task Description: ";
+        std::getline(std::cin, task_ptr->description);
+
+        std::cout << "Changed the Description\n";
+        loginfo << "returning";
+        return;
+    }
+    else if (tokens.at(2) == "time" || tokens.at(2) == "tm")
+    {
+        std::string time_string;
+        std::cout << "Current Task Time: "
+                  << convert::number_to_timestring(task_ptr->time_needed);
+
+    // for goto
+    time_input_again:
+        std::cout << "\nNew Task Time: ";
+        std::cin >> time_string;
+
+        if (!is_valid_time_string(time_string))
+        {
+            std::cout << "Not a valid time";
+            goto time_input_again;
+        }
+
+        task_ptr->time_needed =
+            convert::timestring_to_unsigned_long(time_string);
+
+        std::cout << "Changed the time\n";
+        loginfo << "returning";
+        return;
+    }
+    else if (tokens.at(2) == "priority" || tokens.at(2) == "pri")
+    {
+        std::string priority_string;
+        std::cout << "Current Task Priority: " << task_ptr->priority;
+
+    // for goto
+    priority_input_again:
+        std::cout << "\nNew Task Priority: ";
+        std::cin >> priority_string;
+
+        try
+        {
+            task_ptr->priority = std::stoul(priority_string);
+            if (task_ptr->priority > 10)
+            {
+                task_ptr->priority = 10;
+            }
+        }
+        catch (...)
+        {
+            std::cerr << "Priority Should be a number 0 < and <= 10\n";
+            goto priority_input_again;
+        }
+
+        std::cout << "Changed the priority\n";
+        loginfo << "returning";
+        return;
+    }
+    else if (tokens.at(2) == "kw" || tokens.at(2) == "keywords")
+    {
+        std::cout << "Current Task Keywords: ";
+
+        for (const std::string &s : task_ptr->keywords)
+        {
+            std::cout << s << "; ";
+        }
+
+        std::cout << "\nNew Keywords seperated by Spaces: ";
+        task_ptr->keywords = input::user::task_keywords();
+
+        std::cout << "Changed the keywords\n";
+        loginfo << "returning";
+        return;
     }
 
     loginfo << "function end";
@@ -540,6 +681,31 @@ void start() noexcept(true)
                     logwarn << "No tasks given";
                 }
             }
+            else if (tokens.at(0) == "undone")
+            {
+                if (tokens.size() > 1)
+                {
+                    mark_task_as_undone(tokens);
+                }
+                else
+                {
+                    std::cerr << "Where are the tasks?\n";
+                    logwarn << "No tasks given";
+                }
+            }
+            else if (tokens.at(0) == "edit")
+            {
+                if (tokens.size() > 1)
+                {
+                    edit_task(tokens);
+                }
+                else
+                {
+                    std::cerr << "Where are the task title(s)?\n";
+                    logwarn << "No tasks given";
+                }
+            }
+
             ///////////////////////////////////
             else if (tokens.at(0) == "test")
             {

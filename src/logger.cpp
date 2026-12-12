@@ -2,26 +2,22 @@
 
 #include "logger.hpp"
 
+#include <chrono>
+#include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <sstream>
-#include <fstream>
-#include <chrono>
-#include <iomanip>
 #include <string>
-
 
 std::ofstream logfile("tmlog.log", std::ios::app);
 
-#define loginfo logger(logfile, 'i', __FILE__, __LINE__, __PRETTY_FUNCTION__)
-#define logerr logger(logfile, 'e', __FILE__, __LINE__, __PRETTY_FUNCTION__)
-#define logwarn logger(logfile, 'w', __FILE__, __LINE__, __PRETTY_FUNCTION__)
-
-
+#define loginfo Logger(logfile, 'i', __FILE__, __LINE__, __PRETTY_FUNCTION__)
+#define logerr Logger(logfile, 'e', __FILE__, __LINE__, __PRETTY_FUNCTION__)
+#define logwarn Logger(logfile, 'w', __FILE__, __LINE__, __PRETTY_FUNCTION__)
 
 /************************************************************************************************/
 
-
-std::string logger::get_current_time_stamp()
+std::string Logger::get_current_time_stamp()
 {
     /*************** COPIED FROM AI *********************/
 
@@ -35,36 +31,39 @@ std::string logger::get_current_time_stamp()
     /****************************************************/
 }
 
-
 /************************************************************************************************/
 
-
-logger::logger(std::ofstream &logfile_, char c, const std::string &filename, int line, const std::string &function_name) : logfile(logfile_), filename(filename), line(line), function_name(function_name)
+Logger::Logger(std::ofstream &logfile_, char c, const std::string &filename,
+               int line, const std::string &function_name)
+    : logfile(logfile_), filename(filename), line(line),
+      function_name(function_name)
 {
-    switch(c)
+    switch (c)
     {
-        case 'e': case 'E':
-            level = "ERROR";
-            break;
-        case 'w': case 'W':
-            level = "WARNING";
-            break;
-        case 'i': case 'I':
-            level = "INFO";
-        default:
-            {}
+    case 'e':
+    case 'E':
+        level = "ERROR";
+        break;
+    case 'w':
+    case 'W':
+        level = "WARNING";
+        break;
+    case 'i':
+    case 'I':
+        level = "INFO";
+    default:
+    {
+    }
     }
 }
 
-
 /************************************************************************************************/
-
 
 /*template <typename data_type>
 logger& logger::operator << (const data_type &data)
 {
-    // logformat: [time & date] <filename> (line) 'function_name' [level] = message
-    logfile << "[" << get_current_time_stamp() << "] <"
+    // logformat: [time & date] <filename> (line) 'function_name' [level] =
+message logfile << "[" << get_current_time_stamp() << "] <"
             << filename << "> ("
             << line << ") '"
             << function_name << "' ["

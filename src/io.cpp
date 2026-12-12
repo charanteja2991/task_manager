@@ -268,10 +268,10 @@ bool input::file::tasks_into_containers() noexcept(true)
     while (std::getline(tasks_file_reader, STR_line))
     {
         // creating a temporary task object
-        task task_obj = convert::string_to_task_object(STR_line);
+        Task task_obj = convert::string_to_task_object(STR_line);
 
         VEC_tasks.push_back(
-            std::make_shared<task>(task_obj)); // -------------------[]
+            std::make_shared<Task>(task_obj)); // -------------------[]
         VEC_task_priority.push_back(
             VEC_tasks.back()); // __________________________/
         VEC_task_time.push_back(
@@ -307,7 +307,7 @@ bool input::file::tasks_into_containers() noexcept(true)
         []()
         {
             std::sort(VEC_task_priority.begin(), VEC_task_priority.end(),
-                      [](std::shared_ptr<task> a, std::shared_ptr<task> b)
+                      [](std::shared_ptr<Task> a, std::shared_ptr<Task> b)
                       { return a->priority < b->priority; });
         });
 
@@ -315,7 +315,7 @@ bool input::file::tasks_into_containers() noexcept(true)
         []()
         {
             std::sort(VEC_task_time.begin(), VEC_task_time.end(),
-                      [](std::shared_ptr<task> a, std::shared_ptr<task> b)
+                      [](std::shared_ptr<Task> a, std::shared_ptr<Task> b)
                       { return a->time_needed < b->time_needed; });
         });
 
@@ -333,7 +333,7 @@ bool output::file::tasks_into_file()
     loginfo << "Function start";
     std::ofstream tasks_file_writer("tasks.txt");
 
-    for (std::shared_ptr<task> &ptr : VEC_tasks)
+    for (std::shared_ptr<Task> &ptr : VEC_tasks)
     {
         std::string data = "";
 
@@ -357,7 +357,7 @@ bool output::file::tasks_into_file()
 
 /*******************************************************************************************************************/
 
-void output::display::tasks(std::vector<std::shared_ptr<task>> &temp,
+void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp,
                             int iterate,
                             const std::string &message) noexcept(true)
 {
@@ -385,8 +385,13 @@ void output::display::tasks(std::vector<std::shared_ptr<task>> &temp,
      * ********************************/
     for (int i = 0; i < temp.size() && i < iterate; i++)
     {
+        if (!temp[i])
+        {
+            continue;
+        }
+
         std::cout << temp[i]->title << "    " << temp[i]->description << "    "
-                  << convert::string_to_time_string(temp[i]->time_needed)
+                  << convert::number_to_timestring(temp[i]->time_needed)
                   << "    " << temp[i]->priority << '\n';
     }
     /************************** temporary code END
@@ -401,7 +406,7 @@ void output::display::tasks(std::vector<std::shared_ptr<task>> &temp,
     loginfo << "function end";
 }
 
-void output::display::tasks(std::vector<std::shared_ptr<task>> &temp,
+void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp,
                             long from_index, long to_index,
                             const std::string &message) noexcept(true)
 {
@@ -427,10 +432,14 @@ void output::display::tasks(std::vector<std::shared_ptr<task>> &temp,
     {
         for (long index = from_index; index >= to_index; index--)
         {
+            if (!temp[index])
+            {
+                continue;
+            }
+
             std::cout << temp[index]->title << "    "
                       << temp[index]->description << "    "
-                      << convert::string_to_time_string(
-                             temp[index]->time_needed)
+                      << convert::number_to_timestring(temp[index]->time_needed)
                       << "    " << temp[index]->priority << '\n';
         }
     }
@@ -438,10 +447,14 @@ void output::display::tasks(std::vector<std::shared_ptr<task>> &temp,
     {
         for (long index = from_index; index <= to_index; index++)
         {
+            if (!temp[index])
+            {
+                continue;
+            }
+
             std::cout << temp[index]->title << "    "
                       << temp[index]->description << "    "
-                      << convert::string_to_time_string(
-                             temp[index]->time_needed)
+                      << convert::number_to_timestring(temp[index]->time_needed)
                       << "    " << temp[index]->priority << '\n';
         }
     }
@@ -457,7 +470,7 @@ void output::display::tasks(std::vector<std::shared_ptr<task>> &temp,
 
 /*****************************************************************************************************************/
 
-int get_index(std::vector<std::shared_ptr<task>> &container,
+int get_index(std::vector<std::shared_ptr<Task>> &container,
               unsigned long number, const char arg)
 {
     int startindex = 0, endindex = container.size() - 1, midindex = 0;

@@ -3,7 +3,7 @@
 #include <string>
 #include <unordered_set>
 
-struct task
+struct Task
 {
     std::string title, description;
     unsigned long time_needed, priority;
@@ -13,19 +13,19 @@ struct task
 
     /**************** default ctor & mtor START ****************/
 
-    task() = default;
-    task(const task &) = default;
-    task(task &&) noexcept = default;
+    Task() = default;
+    Task(const Task &) = default;
+    Task(Task &&) noexcept = default;
 
-    task &operator=(const task &) = default;
-    task &operator=(task &&) noexcept = default;
+    Task &operator=(const Task &) = default;
+    Task &operator=(Task &&) noexcept = default;
 
     /************ default ctor & mtor END ****************/
 
-    task(std::string, std::string, unsigned long, unsigned long, bool);
+    Task(std::string, std::string, unsigned long, unsigned long, bool);
 
-    // overload 1; converts string to task object
-    task operator()(const std::string &);
+    // overload 1; converts string to Task object
+    Task operator()(const std::string &);
 };
 
 class exception

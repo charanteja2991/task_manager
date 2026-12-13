@@ -4,7 +4,7 @@
 
 #include "io.hpp"
 
-#include "classes.hpp" // for task class and exceptions that also includes logger.cpp
+#include "classes.hpp"    // for task class and exceptions that also includes logger.cpp
 #include "containers.hpp" // for global variables
 #include "converts.hpp"
 #include "logger.hpp"
@@ -102,8 +102,7 @@ unsigned long input::user::string_to_time(std::string time)
                 // okavela hour, minute, day false unte, we make day true
                 // this is so that only one time these letters are encountered.
                 // malli encounter aithe we return false
-                if (!hour && !minute &&
-                    !day) // !minute && !hour is to avoid 12m15h kind...
+                if (!hour && !minute && !day) // !minute && !hour is to avoid 12m15h kind...
                 {
                     day = true;
                     UL_time += (number * 24 * 60);
@@ -203,10 +202,9 @@ unsigned long input::user::string_to_time(std::string time)
     // it stays on false... we modify the string based on that now...
     if (!minute && number > 0)
     {
-        (day == true || hour == true)
-            ? UL_time += number
-            : // this is for 12d15h12, last m got missed, for that cases, this
-              // line is needed
+        (day == true || hour == true) ? UL_time += number
+                                      : // this is for 12d15h12, last m got missed, for that cases,
+                                        // this line is needed
             UL_time = number; // this is for 1234, only numbers that are taken
                               // in as minutes
     }
@@ -222,7 +220,7 @@ std::unordered_set<std::string> input::user::task_keywords()
     loginfo << "functions start";
     std::unordered_set<std::string> keywords;
     std::string user_input, chunk;
-    std::cin.ignore();
+    // std::cin.ignore();
     std::getline(std::cin, user_input);
 
     for (const char &c : user_input)
@@ -270,12 +268,9 @@ bool input::file::tasks_into_containers() noexcept(true)
         // creating a temporary task object
         Task task_obj = convert::string_to_task_object(STR_line);
 
-        VEC_tasks.push_back(
-            std::make_shared<Task>(task_obj)); // -------------------[]
-        VEC_task_priority.push_back(
-            VEC_tasks.back()); // __________________________/
-        VEC_task_time.push_back(
-            VEC_tasks.back()); // _____________________________/
+        VEC_tasks.push_back(std::make_shared<Task>(task_obj)); // -------------------[]
+        VEC_task_priority.push_back(VEC_tasks.back());         // __________________________/
+        VEC_task_time.push_back(VEC_tasks.back());             // _____________________________/
 
         UOMAP_task_title[task_obj.title] = VEC_tasks.back();
 
@@ -285,14 +280,12 @@ bool input::file::tasks_into_containers() noexcept(true)
         if (task_obj.completed)
         {
             VEC_task_completed.push_back(VEC_tasks.back());
-            VEC_tasks.back()->completed_vec_index =
-                VEC_task_completed.size() - 1;
+            VEC_tasks.back()->completed_vec_index = VEC_task_completed.size() - 1;
         }
         else
         {
             VEC_task_not_completed.push_back(VEC_tasks.back());
-            VEC_tasks.back()->not_completed_vec_index =
-                VEC_task_not_completed.size() - 1;
+            VEC_tasks.back()->not_completed_vec_index = VEC_task_not_completed.size() - 1;
         }
 
         // keywords to store in unordred map so that searching globally would be
@@ -337,10 +330,8 @@ bool output::file::tasks_into_file()
     {
         std::string data = "";
 
-        data += (ptr->title + '|' + ptr->description + '|' +
-                 std::to_string(ptr->time_needed) + '|' +
-                 std::to_string(ptr->priority) + '|' +
-                 std::to_string(ptr->completed) + '|');
+        data += (ptr->title + '|' + ptr->description + '|' + std::to_string(ptr->time_needed) +
+                 '|' + std::to_string(ptr->priority) + '|' + std::to_string(ptr->completed) + '|');
 
         for (const std::string &s : ptr->keywords)
         {
@@ -357,8 +348,7 @@ bool output::file::tasks_into_file()
 
 /*******************************************************************************************************************/
 
-void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp,
-                            int iterate,
+void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp, int iterate,
                             const std::string &message) noexcept(true)
 {
     loginfo << "function start";
@@ -391,8 +381,8 @@ void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp,
         }
 
         std::cout << temp[i]->title << "    " << temp[i]->description << "    "
-                  << convert::number_to_timestring(temp[i]->time_needed)
-                  << "    " << temp[i]->priority << '\n';
+                  << convert::number_to_timestring(temp[i]->time_needed) << "    "
+                  << temp[i]->priority << '\n';
     }
     /************************** temporary code END
      * ********************************/
@@ -406,9 +396,8 @@ void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp,
     loginfo << "function end";
 }
 
-void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp,
-                            long from_index, long to_index,
-                            const std::string &message) noexcept(true)
+void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp, long from_index,
+                            long to_index, const std::string &message) noexcept(true)
 {
     loginfo << "function start";
 
@@ -437,10 +426,9 @@ void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp,
                 continue;
             }
 
-            std::cout << temp[index]->title << "    "
-                      << temp[index]->description << "    "
-                      << convert::number_to_timestring(temp[index]->time_needed)
-                      << "    " << temp[index]->priority << '\n';
+            std::cout << temp[index]->title << "    " << temp[index]->description << "    "
+                      << convert::number_to_timestring(temp[index]->time_needed) << "    "
+                      << temp[index]->priority << '\n';
         }
     }
     else // (to_index <= from_index)
@@ -452,10 +440,9 @@ void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp,
                 continue;
             }
 
-            std::cout << temp[index]->title << "    "
-                      << temp[index]->description << "    "
-                      << convert::number_to_timestring(temp[index]->time_needed)
-                      << "    " << temp[index]->priority << '\n';
+            std::cout << temp[index]->title << "    " << temp[index]->description << "    "
+                      << convert::number_to_timestring(temp[index]->time_needed) << "    "
+                      << temp[index]->priority << '\n';
         }
     }
 
@@ -470,8 +457,7 @@ void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp,
 
 /*****************************************************************************************************************/
 
-int get_index(std::vector<std::shared_ptr<Task>> &container,
-              unsigned long number, const char arg)
+int get_index(std::vector<std::shared_ptr<Task>> &container, unsigned long number, const char arg)
 {
     int startindex = 0, endindex = container.size() - 1, midindex = 0;
 
@@ -517,8 +503,7 @@ int get_index(std::vector<std::shared_ptr<Task>> &container,
             }
             else
             {
-                while (container[midindex]->time_needed == number &&
-                       midindex > 0)
+                while (container[midindex]->time_needed == number && midindex > 0)
                 {
                     midindex--;
                 }
@@ -544,19 +529,17 @@ void output::display::pshow(std::vector<std::string> &tokens)
 
         if (tokens.at(2) == "+")
         {
-            output::display::tasks(
-                VEC_task_priority,
-                get_index(VEC_task_priority, from_number, 'p') +
-                    1, //  + 1 bcuz returned index is one before the requied
-                       //  index...
-                VEC_task_priority.size() - 1, "PRIORITY");
+            output::display::tasks(VEC_task_priority,
+                                   get_index(VEC_task_priority, from_number, 'p') +
+                                       1, //  + 1 bcuz returned index is one before the requied
+                                          //  index...
+                                   VEC_task_priority.size() - 1, "PRIORITY");
         }
         else if (tokens.at(2) == "-")
         {
-            output::display::tasks(
-                VEC_task_priority,
-                get_index(VEC_task_priority, from_number + 1, 'p'), 0,
-                "PRIORITY");
+            output::display::tasks(VEC_task_priority,
+                                   get_index(VEC_task_priority, from_number + 1, 'p'), 0,
+                                   "PRIORITY");
         }
         else
         {
@@ -576,10 +559,9 @@ void output::display::pshow(std::vector<std::string> &tokens)
                 to_number++;
             }
 
-            output::display::tasks(
-                VEC_task_priority,
-                get_index(VEC_task_priority, from_number, 'p'),
-                get_index(VEC_task_priority, to_number, 'p'));
+            output::display::tasks(VEC_task_priority,
+                                   get_index(VEC_task_priority, from_number, 'p'),
+                                   get_index(VEC_task_priority, to_number, 'p'));
         }
     }
     catch (...)
@@ -605,15 +587,13 @@ void output::display::tshow(std::vector<std::string> &tokens)
 
         if (tokens.at(2) == "+")
         {
-            output::display::tasks(VEC_task_time,
-                                   get_index(VEC_task_time, from_number, 't'),
+            output::display::tasks(VEC_task_time, get_index(VEC_task_time, from_number, 't'),
                                    VEC_task_time.size() - 1);
         }
         else if (tokens.at(2) == "-")
         {
-            output::display::tasks(
-                VEC_task_time,
-                get_index(VEC_task_time, from_number + 1, 't') - 1, 0);
+            output::display::tasks(VEC_task_time,
+                                   get_index(VEC_task_time, from_number + 1, 't') - 1, 0);
         }
         else
         {
@@ -633,8 +613,7 @@ void output::display::tshow(std::vector<std::string> &tokens)
                 to_number++;
             }
 
-            output::display::tasks(VEC_task_time,
-                                   get_index(VEC_task_time, from_number, 't'),
+            output::display::tasks(VEC_task_time, get_index(VEC_task_time, from_number, 't'),
                                    get_index(VEC_task_time, to_number, 't'));
         }
     }

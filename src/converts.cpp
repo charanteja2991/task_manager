@@ -14,11 +14,9 @@ Task convert::string_to_task_object(const std::string &str)
 
     for (const char &c : str)
     {
-        if (c == '|' ||
-            c == ',' &&
-                where == 5) // 'where' is so that in description, when we use
-                            // commas, it doesnt increase... so only when ,
-                            // detected and where is at 5, this exectues.
+        if (c == '|' || c == ',' && where == 5) // 'where' is so that in description, when we use
+                                                // commas, it doesnt increase... so only when ,
+                                                // detected and where is at 5, this exectues.
         {
             switch (where)
             {
@@ -103,7 +101,7 @@ unsigned long convert::timestring_to_unsigned_long(const std::string &time_str)
     {
         if (c >= '0' && c <= '9')
         {
-            time_number += 10;
+            time_number *= 10;
             time_number += (c - '0');
         }
         else

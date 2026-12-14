@@ -8,11 +8,9 @@
 #include <string>
 #include <unordered_set>
 
-Task::Task(std::string tit, std::string desc = "NULL",
-           unsigned long tm_needed = 0, unsigned long pri = 0,
-           bool isdone = false)
-    : title(tit), description(desc), time_needed(tm_needed), priority(pri),
-      completed(isdone)
+Task::Task(std::string tit, std::string desc = "NULL", unsigned long tm_needed = 0,
+           unsigned long pri = 0, bool isdone = false)
+    : title(tit), description(desc), time_needed(tm_needed), priority(pri), completed(isdone)
 {
 }
 
@@ -68,31 +66,27 @@ Task Task::operator()(const std::string &str)
     return task_obj;
 }
 
-exception::exception() : message("classes.cpp -> exception::what()")
+std::ostream &operator<<(std::ostream &cout, const Task &task)
 {
+    std::cout << "nigga";
+    return cout;
 }
-exception::exception(const std::string &msg) : message(msg)
-{
-}
+
+exception::exception() : message("classes.cpp -> exception::what()") {}
+exception::exception(const std::string &msg) : message(msg) {}
 void exception::what()
 {
     std::cerr << message << '\n';
 }
 
-invalid_time_input::invalid_time_input()
-    : exception("classes.cpp -> invalid_time_input")
-{
-}
-invalid_time_input::invalid_time_input(const std::string &msg) : exception(msg)
-{
-}
+invalid_time_input::invalid_time_input() : exception("classes.cpp -> invalid_time_input") {}
+invalid_time_input::invalid_time_input(const std::string &msg) : exception(msg) {}
 
 invalid_time_hour_input::invalid_time_hour_input()
     : invalid_time_input("classes.cpp -> invalid_time_hour_input")
 {
 }
-invalid_time_hour_input::invalid_time_hour_input(const std::string &msg)
-    : invalid_time_input(msg)
+invalid_time_hour_input::invalid_time_hour_input(const std::string &msg) : invalid_time_input(msg)
 {
 }
 
@@ -100,10 +94,7 @@ invalid_time_day_input::invalid_time_day_input()
     : invalid_time_input("classes.cpp -> invalid_time_day_input")
 {
 }
-invalid_time_day_input::invalid_time_day_input(const std::string &msg)
-    : invalid_time_input(msg)
-{
-}
+invalid_time_day_input::invalid_time_day_input(const std::string &msg) : invalid_time_input(msg) {}
 
 invalid_time_minute_input::invalid_time_minute_input()
     : invalid_time_input("classes.cpp -> invalid_time_minute_input")

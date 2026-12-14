@@ -26,6 +26,7 @@ struct Task
 
     // overload 1; converts string to Task object
     Task operator()(const std::string &);
+    friend std::ostream &operator<<(std::ostream &, const Task &);
 };
 
 class exception

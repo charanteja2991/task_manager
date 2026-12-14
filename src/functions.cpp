@@ -141,8 +141,19 @@ void find_task_and_display(std::vector<std::string> &tokens)
 {
     for (int index = 1; index < tokens.size(); index++)
     {
-        output::display::tasks(UOMAP_global_keywords[tokens[index]],
-                               UOMAP_global_keywords[tokens[index]].size(), tokens[index]);
+        if (UOMAP_global_keywords.find(tokens[index]) != UOMAP_global_keywords.end())
+        {
+            output::display::tasks(UOMAP_global_keywords[tokens[index]],
+                                   UOMAP_global_keywords[tokens[index]].size(), tokens[index]);
+        }
+        else if (UOMAP_task_title.find(tokens[index]) != UOMAP_task_title.end())
+        {
+            std::cout << "cout for Task is pending\n";
+        }
+        else
+        {
+            std::cout << "\nNo task found for " << tokens[index] << '\n';
+        }
     }
 }
 
@@ -567,7 +578,7 @@ void edit_task(std::vector<std::string> &tokens)
     {
         UOMAP_task_title.erase(task_ptr->title);
         task_ptr->title = input;
-        UOMAP_task_title[task_ptr->title] = task_ptr
+        UOMAP_task_title[task_ptr->title] = task_ptr;
     }
     input.clear();
 

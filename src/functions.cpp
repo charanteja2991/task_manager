@@ -39,8 +39,7 @@ bool is_valid_time_string(const std::string &time)
                 // okavela hour, minute, day false unte, we make day true
                 // this is so that only one time these letters are encountered.
                 // malli encounter aithe we return false
-                if (!hour && !minute &&
-                    !day) // !minute && !hour is to avoid 12m15h kind...
+                if (!hour && !minute && !day) // !minute && !hour is to avoid 12m15h kind...
                 {
                     day = true;
                     UL_time += (number * 24 * 60);
@@ -143,8 +142,7 @@ void find_task_and_display(std::vector<std::string> &tokens)
     for (int index = 1; index < tokens.size(); index++)
     {
         output::display::tasks(UOMAP_global_keywords[tokens[index]],
-                               UOMAP_global_keywords[tokens[index]].size(),
-                               tokens[index]);
+                               UOMAP_global_keywords[tokens[index]].size(), tokens[index]);
     }
 }
 
@@ -156,8 +154,7 @@ void add_task_to_containers(Task new_task)
     // this pushes into main vector, that is VEC_tasks....
     VEC_tasks.push_back(std::make_shared<Task>(new_task));
 
-    auto insert_task = [](std::vector<std::shared_ptr<Task>> &container,
-                          const char arg) mutable
+    auto insert_task = [](std::vector<std::shared_ptr<Task>> &container, const char arg) mutable
     {
         int startindex = 0, endindex = container.size() - 1, midindex = 0;
 
@@ -172,8 +169,7 @@ void add_task_to_containers(Task new_task)
                 {
                     endindex = midindex - 1;
                 }
-                else if (container[midindex]->priority <
-                         VEC_tasks.back()->priority)
+                else if (container[midindex]->priority < VEC_tasks.back()->priority)
                 {
                     startindex = midindex + 1;
                 }
@@ -192,13 +188,11 @@ void add_task_to_containers(Task new_task)
             {
                 midindex = startindex + (endindex - startindex) / 2;
 
-                if (container[midindex]->time_needed >
-                    VEC_tasks.back()->time_needed)
+                if (container[midindex]->time_needed > VEC_tasks.back()->time_needed)
                 {
                     endindex = midindex - 1;
                 }
-                else if (container[midindex]->time_needed <
-                         VEC_tasks.back()->time_needed)
+                else if (container[midindex]->time_needed < VEC_tasks.back()->time_needed)
                 {
                     startindex = midindex + 1;
                 }
@@ -212,8 +206,7 @@ void add_task_to_containers(Task new_task)
         }
     };
 
-    std::thread priority_insert_thread(insert_task, std::ref(VEC_task_priority),
-                                       'p');
+    std::thread priority_insert_thread(insert_task, std::ref(VEC_task_priority), 'p');
     std::thread time_insert_thread(insert_task, std::ref(VEC_task_time), 't');
 
     priority_insert_thread.join();
@@ -222,14 +215,12 @@ void add_task_to_containers(Task new_task)
     if (new_task.completed)
     {
         VEC_task_completed.push_back(VEC_tasks.back());
-        VEC_task_completed.back()->completed_vec_index =
-            VEC_task_completed.size() - 1;
+        VEC_task_completed.back()->completed_vec_index = VEC_task_completed.size() - 1;
     }
     else
     {
         VEC_task_not_completed.push_back(VEC_tasks.back());
-        VEC_task_not_completed.back()->not_completed_vec_index =
-            VEC_task_not_completed.size() - 1;
+        VEC_task_not_completed.back()->not_completed_vec_index = VEC_task_not_completed.size() - 1;
     }
 
     UOMAP_task_title[new_task.title] = VEC_tasks.back();
@@ -302,8 +293,7 @@ void create_new_task(const std::vector<std::string> &tokens)
         {
             if (is_valid_time_string(tokens.at(3)))
             {
-                new_task.time_needed =
-                    input::user::string_to_time(tokens.at(3));
+                new_task.time_needed = input::user::string_to_time(tokens.at(3));
             }
             else
             {
@@ -322,9 +312,8 @@ void create_new_task(const std::vector<std::string> &tokens)
         }
         try
         {
-            new_task.priority = tokens.size() <= 4
-                                    ? std::stoul(new_task_priority)
-                                    : std::stoul(tokens.at(4));
+            new_task.priority =
+                tokens.size() <= 4 ? std::stoul(new_task_priority) : std::stoul(tokens.at(4));
             if (new_task.priority > 10)
             {
                 new_task.priority = 10;
@@ -337,8 +326,7 @@ void create_new_task(const std::vector<std::string> &tokens)
             return;
         }
 
-        std::cout
-            << "Keyword to identify this task (space seperates keywords): ";
+        std::cout << "Keyword to identify this task (space seperates keywords): ";
         new_task.keywords = input::user::task_keywords();
 
         new_task.completed = false;
@@ -349,8 +337,7 @@ void create_new_task(const std::vector<std::string> &tokens)
         }
         catch (...)
         {
-            std::cerr
-                << "Standard Exception: in function.cpp -> create_new_task()\n";
+            std::cerr << "Standard Exception: in function.cpp -> create_new_task()\n";
             logwarn << "Caught an exception";
         }
 
@@ -377,8 +364,7 @@ void mark_task_as_done(std::vector<std::string> &tokens)
     for (int index = 1; index < tokens.size(); index++)
     {
 
-        if (UOMAP_global_keywords.find(tokens[index]) ==
-                UOMAP_global_keywords.end() ||
+        if (UOMAP_global_keywords.find(tokens[index]) == UOMAP_global_keywords.end() ||
             !UOMAP_task_title[tokens[index]])
         {
             std::cerr << "\nNo tasks found for " << tokens[index] << '\n';
@@ -389,8 +375,7 @@ void mark_task_as_done(std::vector<std::string> &tokens)
 
         if (task_ptr->completed)
         {
-            std::cerr << '\n'
-                      << task_ptr->title << " is already marked as completed\n";
+            std::cerr << '\n' << task_ptr->title << " is already marked as completed\n";
             continue;
         }
 
@@ -416,8 +401,7 @@ void mark_task_as_undone(std::vector<std::string> &tokens)
     for (int index = 1; index < tokens.size(); index++)
     {
 
-        if (UOMAP_global_keywords.find(tokens[index]) ==
-                UOMAP_global_keywords.end() ||
+        if (UOMAP_global_keywords.find(tokens[index]) == UOMAP_global_keywords.end() ||
             !UOMAP_task_title[tokens[index]])
         {
             std::cerr << "\nNo tasks found for " << tokens[index] << '\n';
@@ -428,9 +412,7 @@ void mark_task_as_undone(std::vector<std::string> &tokens)
 
         if (!task_ptr->completed)
         {
-            std::cerr << '\n'
-                      << task_ptr->title
-                      << " is already marked as NOT completed\n";
+            std::cerr << '\n' << task_ptr->title << " is already marked as NOT completed\n";
             continue;
         }
 
@@ -450,15 +432,13 @@ void mark_task_as_undone(std::vector<std::string> &tokens)
 
 /*****************************************************************************************************************/
 
-void edit_task_checks(std::vector<std::string> &tokens,
-                      std::shared_ptr<Task> &task_ptr)
+void edit_task_checks(std::vector<std::string> &tokens, std::shared_ptr<Task> &task_ptr)
 {
     loginfo << "function start";
 
     if (tokens.at(2) == "title" || tokens.at(2) == "name")
     {
-        std::cout << "Current Task Title: " << task_ptr->title
-                  << "\nNew Task Title: ";
+        std::cout << "Current Task Title: " << task_ptr->title << "\nNew Task Title: ";
         UOMAP_task_title.erase(task_ptr->title);
 
         std::getline(std::cin, task_ptr->title);
@@ -484,8 +464,7 @@ void edit_task_checks(std::vector<std::string> &tokens,
     else if (tokens.at(2) == "time" || tokens.at(2) == "tm")
     {
         std::string time_string;
-        std::cout << "Current Task Time: "
-                  << convert::number_to_timestring(task_ptr->time_needed);
+        std::cout << "Current Task Time: " << convert::number_to_timestring(task_ptr->time_needed);
 
     // for goto
     time_input_again:
@@ -498,8 +477,7 @@ void edit_task_checks(std::vector<std::string> &tokens,
             goto time_input_again;
         }
 
-        task_ptr->time_needed =
-            convert::timestring_to_unsigned_long(time_string);
+        task_ptr->time_needed = convert::timestring_to_unsigned_long(time_string);
 
         std::cout << "Changed the time\n";
         loginfo << "returning";
@@ -582,15 +560,12 @@ void edit_task(std::vector<std::string> &tokens)
     // ----------------------------------- TITLE
     // -----------------------------------
     std::string input, previous_name;
-    std::cout << "Current Task Title: " << task_ptr->title
-              << "\nNew Task Title: ";
+    std::cout << "Current Task Title: " << task_ptr->title << "\nNew Task Title: ";
     std::getline(std::cin, input);
-
-    previous_name = task_ptr->title;
 
     if (input != "%same")
     {
-        UOMAP_task_title.erase(previous_name);
+        UOMAP_task_title.erase(task_ptr->title);
         task_ptr->title = input;
         UOMAP_task_title[task_ptr->title] = task_ptr
     }
@@ -611,8 +586,7 @@ void edit_task(std::vector<std::string> &tokens)
     // ----------------------------------- TIME
     // -----------------------------------
 
-    std::cout << "Current Task Time: "
-              << convert::number_to_timestring(task_ptr->time_needed);
+    std::cout << "Current Task Time: " << convert::number_to_timestring(task_ptr->time_needed);
 
 // for goto
 Time_input_again:
@@ -682,6 +656,11 @@ Priority_input_again:
         task_ptr->keywords = A;
     }
 
+    for (auto s : A)
+    {
+        UOMAP_global_keywords[s].push_back(task_ptr);
+    }
+
     loginfo << "function end";
 }
 
@@ -719,11 +698,9 @@ void start() noexcept(true)
                 // shows tasks through priority till its end (thats why
                 // VEC_task_priority.size() is given) else only 10 tasks will be
                 // printed
-                output::display::tasks(VEC_task_not_completed,
-                                       VEC_task_not_completed.size(),
+                output::display::tasks(VEC_task_not_completed, VEC_task_not_completed.size(),
                                        "INCOMPLETE");
-                output::display::tasks(VEC_task_completed,
-                                       VEC_task_completed.size(), "COMPLETED");
+                output::display::tasks(VEC_task_completed, VEC_task_completed.size(), "COMPLETED");
             }
             else if (tokens.at(0) == "random")
             {

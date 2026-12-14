@@ -141,15 +141,18 @@ void find_task_and_display(std::vector<std::string> &tokens)
 {
     for (int index = 1; index < tokens.size(); index++)
     {
+        // global keywords lo first chustadi
         if (UOMAP_global_keywords.find(tokens[index]) != UOMAP_global_keywords.end())
         {
             output::display::tasks(UOMAP_global_keywords[tokens[index]],
                                    UOMAP_global_keywords[tokens[index]].size(), tokens[index]);
         }
+        // global keywords lo dorakakapothe, UOMAP_task_title lo chustadi
         else if (UOMAP_task_title.find(tokens[index]) != UOMAP_task_title.end())
         {
             std::cout << "cout for Task is pending\n";
         }
+        // appatki dorakakapothe task not found ani print chestadi
         else
         {
             std::cout << "\nNo task found for " << tokens[index] << '\n';
@@ -162,6 +165,7 @@ void find_task_and_display(std::vector<std::string> &tokens)
 void add_task_to_containers(Task new_task)
 {
     loginfo << "function start";
+
     // this pushes into main vector, that is VEC_tasks....
     VEC_tasks.push_back(std::make_shared<Task>(new_task));
 
@@ -171,7 +175,7 @@ void add_task_to_containers(Task new_task)
 
         if (arg == 'p' || arg == 'P')
         {
-            // this loops locates where should the object be inserted...
+            // this loops locates where should the object be inserted... (BINARY SEARCH)
             while (startindex < endindex)
             {
                 midindex = startindex + (endindex - startindex) / 2;
@@ -194,7 +198,7 @@ void add_task_to_containers(Task new_task)
         }
         else if (arg == 't' || arg == 'T')
         {
-            // this loops locates where should the object be inserted...
+            // this loops locates where should the object be inserted... (BINARY SEARCH)
             while (startindex < endindex)
             {
                 midindex = startindex + (endindex - startindex) / 2;
@@ -220,20 +224,21 @@ void add_task_to_containers(Task new_task)
     std::thread priority_insert_thread(insert_task, std::ref(VEC_task_priority), 'p');
     std::thread time_insert_thread(insert_task, std::ref(VEC_task_time), 't');
 
-    priority_insert_thread.join();
-    time_insert_thread.join();
-
+    // okavela complete ayyunte completed_vec loki dobbuthadi
     if (new_task.completed)
     {
         VEC_task_completed.push_back(VEC_tasks.back());
         VEC_task_completed.back()->completed_vec_index = VEC_task_completed.size() - 1;
     }
+
+    // okavela not complete ayyunte not_completed_vec loki dobbuthadi
     else
     {
         VEC_task_not_completed.push_back(VEC_tasks.back());
         VEC_task_not_completed.back()->not_completed_vec_index = VEC_task_not_completed.size() - 1;
     }
 
+    // title through searching kosam ee container loki task ni dobbutadi
     UOMAP_task_title[new_task.title] = VEC_tasks.back();
 
     // searching by name goes easy...
@@ -243,6 +248,9 @@ void add_task_to_containers(Task new_task)
     {
         UOMAP_global_keywords[s].push_back(VEC_tasks.back());
     }
+
+    priority_insert_thread.join();
+    time_insert_thread.join();
 
     loginfo << "function end";
 }

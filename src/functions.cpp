@@ -150,7 +150,7 @@ void find_task_and_display(std::vector<std::string> &tokens)
         // global keywords lo dorakakapothe, UOMAP_task_title lo chustadi
         else if (UOMAP_task_title.find(tokens[index]) != UOMAP_task_title.end())
         {
-            std::cout << "cout for Task is pending\n";
+            std::cout << *UOMAP_task_title[tokens[index]];
         }
         // appatki dorakakapothe task not found ani print chestadi
         else

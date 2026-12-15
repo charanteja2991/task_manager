@@ -205,8 +205,8 @@ unsigned long input::user::string_to_time(std::string time)
         (day == true || hour == true) ? UL_time += number
                                       : // this is for 12d15h12, last m got missed, for that cases,
                                         // this line is needed
-            UL_time = number; // this is for 1234, only numbers that are taken
-                              // in as minutes
+            UL_time = number;           // this is for 1234, only numbers that are taken
+                                        // in as minutes
     }
 
     loginfo << "function end";
@@ -380,9 +380,7 @@ void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp, int iterat
             continue;
         }
 
-        std::cout << temp[i]->title << "    " << temp[i]->description << "    "
-                  << convert::number_to_timestring(temp[i]->time_needed) << "    "
-                  << temp[i]->priority << '\n';
+        std::cout << *temp[i] << '\n';
     }
     /************************** temporary code END
      * ********************************/
@@ -426,9 +424,7 @@ void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp, long from_
                 continue;
             }
 
-            std::cout << temp[index]->title << "    " << temp[index]->description << "    "
-                      << convert::number_to_timestring(temp[index]->time_needed) << "    "
-                      << temp[index]->priority << '\n';
+            std::cout << *temp[index] << '\n';
         }
     }
     else // (to_index <= from_index)
@@ -440,9 +436,7 @@ void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp, long from_
                 continue;
             }
 
-            std::cout << temp[index]->title << "    " << temp[index]->description << "    "
-                      << convert::number_to_timestring(temp[index]->time_needed) << "    "
-                      << temp[index]->priority << '\n';
+            std::cout << *temp[index] << '\n';
         }
     }
 

@@ -2,6 +2,7 @@
 
 #include "classes.hpp"
 
+#include "converts.hpp"
 #include "logger.hpp"
 
 #include <iostream> // for std::cerr
@@ -48,6 +49,7 @@ Task Task::operator()(const std::string &str)
                 break;
             default:
                 logerr << "faulty variable 'where' values\n";
+                std::cerr << "'where' value is not what it supposed to be\n";
             }
 
             if (where != 5)
@@ -68,7 +70,65 @@ Task Task::operator()(const std::string &str)
 
 std::ostream &operator<<(std::ostream &cout, const Task &task)
 {
-    std::cout << "nigga";
+    std::string title_chunk, desc_chunk;
+    const char *title_ptr = &task.title[0], *description_ptr = &task.description[0];
+    bool printed_time_priority = false;
+
+    while ((task.title.size() > task.description.size() && *title_ptr != '\0') ||
+           (task.title.size() <= task.description.size() && *description_ptr != '\0'))
+    {
+
+        // title printer
+        for (short int i = 0; i < 20; i++)
+        {
+            if (*title_ptr != 0)
+            {
+                std::cout << *title_ptr;
+                title_ptr++;
+            }
+            else
+            {
+                std::cout << " ";
+            }
+        }
+
+        std::cout << "| ";
+
+        // description printer
+        for (short int i = 0; i < 60; i++)
+        {
+            if (*description_ptr != 0)
+            {
+                std::cout << *description_ptr;
+                description_ptr++;
+            }
+            else
+            {
+                std::cout << " ";
+            }
+        }
+
+        std::cout << "| ";
+
+        if (!printed_time_priority)
+        {
+            printed_time_priority = true;
+
+            std::string time_string = convert::number_to_timestring(task.time_needed),
+                        priority_string = std::to_string(task.priority);
+
+            for (int i = 0; i < 10 - time_string.size(); i++)
+                std::cout << " ";
+            std::cout << time_string << " |";
+
+            for (int i = 0; i < 5 - priority_string.size(); i++)
+                std::cout << " ";
+            std::cout << priority_string << " |";
+        }
+
+        std::cout << '\n';
+    }
+
     return cout;
 }
 

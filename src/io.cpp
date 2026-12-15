@@ -220,7 +220,6 @@ std::unordered_set<std::string> input::user::task_keywords()
     loginfo << "functions start";
     std::unordered_set<std::string> keywords;
     std::string user_input, chunk;
-    // std::cin.ignore();
     std::getline(std::cin, user_input);
 
     for (const char &c : user_input)
@@ -352,8 +351,6 @@ void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp, int iterat
                             const std::string &message) noexcept(true)
 {
     loginfo << "function start";
-    // std::cout <<
-    // "\n======================================================================================================\n\n";
 
     std::cout << '\n';
 
@@ -365,7 +362,7 @@ void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp, int iterat
         }
         else
         {
-            std::cout << "-";
+            std::cout << "─";
         }
     }
 
@@ -385,10 +382,9 @@ void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp, int iterat
     /************************** temporary code END
      * ********************************/
 
-    std::cout << '\n';
     for (int i = 0; i < 104; i++)
     {
-        std::cout << "-";
+        std::cout << "─";
     }
     std::cout << '\n';
     loginfo << "function end";
@@ -409,7 +405,7 @@ void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp, long from_
         }
         else
         {
-            std::cout << "-";
+            std::cout << "─";
         }
     }
 
@@ -440,10 +436,9 @@ void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp, long from_
         }
     }
 
-    std::cout << '\n';
     for (int i = 0; i < 104; i++)
     {
-        std::cout << "-";
+        std::cout << "─";
     }
     std::cout << '\n';
     loginfo << "function end";

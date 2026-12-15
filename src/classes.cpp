@@ -70,7 +70,10 @@ Task Task::operator()(const std::string &str)
 
 std::ostream &operator<<(std::ostream &cout, const Task &task)
 {
-    std::string title_chunk, desc_chunk;
+    std::string title_chunk, desc_chunk,
+        time_string = convert::number_to_timestring(task.time_needed),
+        priority_string = std::to_string(task.priority);
+
     const char *title_ptr = &task.title[0], *description_ptr = &task.description[0];
     bool printed_time_priority = false;
 
@@ -92,7 +95,7 @@ std::ostream &operator<<(std::ostream &cout, const Task &task)
             }
         }
 
-        std::cout << "| ";
+        std::cout << " │ ";
 
         // description printer
         for (short int i = 0; i < 60; i++)
@@ -108,27 +111,23 @@ std::ostream &operator<<(std::ostream &cout, const Task &task)
             }
         }
 
-        std::cout << "| ";
+        std::cout << " │ ";
 
-        if (!printed_time_priority)
-        {
-            printed_time_priority = true;
+        // time printer
+        for (int i = 0; i < 10 - time_string.size(); i++)
+            std::cout << " ";
+        std::cout << time_string << " │";
 
-            std::string time_string = convert::number_to_timestring(task.time_needed),
-                        priority_string = std::to_string(task.priority);
+        // priority printer
+        for (int i = 0; i < 5 - priority_string.size(); i++)
+            std::cout << " ";
+        std::cout << priority_string << " │";
 
-            for (int i = 0; i < 10 - time_string.size(); i++)
-                std::cout << " ";
-            std::cout << time_string << " |";
-
-            for (int i = 0; i < 5 - priority_string.size(); i++)
-                std::cout << " ";
-            std::cout << priority_string << " |";
-        }
+        time_string.clear();
+        priority_string.clear();
 
         std::cout << '\n';
     }
-
     return cout;
 }
 

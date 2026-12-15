@@ -327,7 +327,7 @@ void create_new_task(const std::vector<std::string> &tokens)
         {
             std::cout << "Priority of this task compared to other tasks (0 < "
                          "priority <= 10): ";
-            std::cin >> new_task_priority;
+            std::getline(std::cin, new_task_priority);
         }
         try
         {

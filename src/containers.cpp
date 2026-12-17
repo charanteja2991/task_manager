@@ -20,7 +20,7 @@ std::unordered_map<std::string, std::shared_ptr<Task>> UOMAP_task_title;
 
 void containers::clearall()
 {
-    loginfo_FUNSTART;
+    loginfo_FNSTART;
 
     VEC_tasks.clear();
     VEC_task_priority.clear();
@@ -30,14 +30,14 @@ void containers::clearall()
     UOMAP_global_keywords.clear();
     UOMAP_task_title.clear();
 
-    loginfo_FUNEND;
+    loginfo_FNEND;
 }
 
 /*****************************************************************************************************************/
 
 bool containers::clear(const std::string &name)
 {
-    loginfo_FUNSTART;
+    loginfo_FNSTART;
 
     auto it = UOMAP_task_title.find(name);
 
@@ -53,6 +53,6 @@ bool containers::clear(const std::string &name)
     (task_ptr->description).clear();
     (task_ptr->keywords).clear();
 
-    loginfo_FUNEND;
+    loginfo_FNEND;
     return true;
 }

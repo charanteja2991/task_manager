@@ -6,9 +6,9 @@
 #define loginfo Logger(logfile, 'i', __FILE__, __LINE__, __PRETTY_FUNCTION__)
 #define logerr Logger(logfile, 'e', __FILE__, __LINE__, __PRETTY_FUNCTION__)
 #define logwarn Logger(logfile, 'w', __FILE__, __LINE__, __PRETTY_FUNCTION__)
-#define loginfo_FUNSTART                                                                           \
+#define loginfo_FNSTART                                                                            \
     Logger(logfile, 'i', __FILE__, __LINE__, __PRETTY_FUNCTION__) << "Function start"
-#define loginfo_FUNEND                                                                             \
+#define loginfo_FNEND                                                                              \
     Logger(logfile, 'i', __FILE__, __LINE__, __PRETTY_FUNCTION__) << "Function end"
 
 extern std::ofstream logfile;

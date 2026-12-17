@@ -9,9 +9,8 @@
 #include "io.hpp"     // for input outputs
 #include "logger.hpp" // for logs
 
-#include <fstream> // for ifstream for help command
-#include <functional>
-#include <iostream> // for cerr
+#include <functional> // std::function used in start()
+#include <iostream>   // for cerr
 #include <memory>
 #include <string>
 #include <thread>
@@ -750,13 +749,6 @@ void start() noexcept(true)
                 output::file::tasks_into_file();
                 std::cout << "Done\n";
             }
-
-            ///////////////////////////////////
-            else if (tokens.at(0) == "test")
-            {
-                test();
-            }
-            //////////////////////////////////
 
             else
             {

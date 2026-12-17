@@ -27,6 +27,8 @@ void f_help(std::vector<std::string> &tokens)
     }
 }
 
+/*****************************************************************************************************************/
+
 void f_pshow(std::vector<std::string> &tokens)
 {
     if (tokens.size() == 3)
@@ -39,6 +41,8 @@ void f_pshow(std::vector<std::string> &tokens)
         logwarn << "Wrong usage of pshow command";
     }
 }
+
+/*****************************************************************************************************************/
 
 void f_tshow(std::vector<std::string> &tokens)
 {
@@ -53,6 +57,8 @@ void f_tshow(std::vector<std::string> &tokens)
     }
 }
 
+/*****************************************************************************************************************/
+
 void f_find(std::vector<std::string> &tokens)
 {
     if (tokens.size() > 1)
@@ -65,6 +71,8 @@ void f_find(std::vector<std::string> &tokens)
         logwarn << "no keywords are given";
     }
 }
+
+/*****************************************************************************************************************/
 
 void f_completed(std::vector<std::string> &tokens)
 {
@@ -79,6 +87,8 @@ void f_completed(std::vector<std::string> &tokens)
     }
 }
 
+/*****************************************************************************************************************/
+
 void f_undone(std::vector<std::string> &tokens)
 {
     if (tokens.size() > 1)
@@ -91,6 +101,8 @@ void f_undone(std::vector<std::string> &tokens)
         logwarn << "No tasks given";
     }
 }
+
+/*****************************************************************************************************************/
 
 void f_edit(std::vector<std::string> &tokens)
 {
@@ -105,7 +117,30 @@ void f_edit(std::vector<std::string> &tokens)
     }
 }
 
-void f_delete(std::vector<std::string> &tokens) {}
+/*****************************************************************************************************************/
+
+void f_delete(std::vector<std::string> &tokens)
+{
+    if (tokens.size() < 2)
+    {
+        std::cerr << "Need task names\n";
+        logwarn << "No tasks given";
+        return;
+    }
+
+    if (tokens.at(1) == "%ALL")
+    {
+        containers::clearall();
+        std::cout << "Deleted all tasks\n";
+    }
+    else
+    {
+        containers::clear(tokens.at(1)) ? std::cout << "Deleted " << tokens.at(1) << "\n"
+                                        : std::cout << tokens.at(1) << " does not exist\n";
+    }
+}
+
+/*****************************************************************************************************************/
 
 void f_listall(std::vector<std::string> &tokens)
 { // shows tasks through priority till its end (thats why
@@ -114,4 +149,7 @@ void f_listall(std::vector<std::string> &tokens)
     output::display::tasks(VEC_task_not_completed, VEC_task_not_completed.size(), "INCOMPLETE");
     output::display::tasks(VEC_task_completed, VEC_task_completed.size(), "COMPLETED");
 }
+
+/*****************************************************************************************************************/
+
 void f_random(std::vector<std::string> &tokens) {}

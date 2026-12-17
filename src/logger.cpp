@@ -14,6 +14,10 @@ std::ofstream logfile("tmlog.log", std::ios::app);
 #define loginfo Logger(logfile, 'i', __FILE__, __LINE__, __PRETTY_FUNCTION__)
 #define logerr Logger(logfile, 'e', __FILE__, __LINE__, __PRETTY_FUNCTION__)
 #define logwarn Logger(logfile, 'w', __FILE__, __LINE__, __PRETTY_FUNCTION__)
+#define loginfo_FUNSTART                                                                           \
+    Logger(logfile, 'i', __FILE__, __LINE__, __PRETTY_FUNCTION__) << "Function start"
+#define loginfo_FUNEND                                                                             \
+    Logger(logfile, 'i', __FILE__, __LINE__, __PRETTY_FUNCTION__) << "Function end"
 
 /************************************************************************************************/
 
@@ -33,10 +37,9 @@ std::string Logger::get_current_time_stamp()
 
 /************************************************************************************************/
 
-Logger::Logger(std::ofstream &logfile_, char c, const std::string &filename,
-               int line, const std::string &function_name)
-    : logfile(logfile_), filename(filename), line(line),
-      function_name(function_name)
+Logger::Logger(std::ofstream &logfile_, char c, const std::string &filename, int line,
+               const std::string &function_name)
+    : logfile(logfile_), filename(filename), line(line), function_name(function_name)
 {
     switch (c)
     {

@@ -47,8 +47,12 @@ bool containers::clear(const std::string &name)
         logwarn << "Returning cuz no value found";
     }
 
-    UOMAP_task_title.erase(name)
+    // UOMAP_task_title.erase(name);
+    std::shared_ptr<Task> task_ptr = it->second;
+    (task_ptr->title).clear();
+    (task_ptr->description).clear();
+    (task_ptr->keywords).clear();
 
-        loginfo_FUNEND;
+    loginfo_FUNEND;
     return true;
 }

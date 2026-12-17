@@ -267,6 +267,9 @@ bool input::file::tasks_into_containers() noexcept(true)
         // creating a temporary task object
         Task task_obj = convert::string_to_task_object(STR_line);
 
+        if (task_obj.title == "")
+            continue;
+
         VEC_tasks.push_back(std::make_shared<Task>(task_obj)); // -------------------[]
         VEC_task_priority.push_back(VEC_tasks.back());         // __________________________/
         VEC_task_time.push_back(VEC_tasks.back());             // _____________________________/
@@ -327,6 +330,9 @@ bool output::file::tasks_into_file()
 
     for (std::shared_ptr<Task> &ptr : VEC_tasks)
     {
+        if (ptr->title == "")
+            continue;
+
         std::string data = "";
 
         data += (ptr->title + '|' + ptr->description + '|' + std::to_string(ptr->time_needed) +
@@ -372,7 +378,7 @@ void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp, int iterat
      * ********************************/
     for (int i = 0; i < temp.size() && i < iterate; i++)
     {
-        if (!temp[i])
+        if (!temp[i] || temp[i]->title == "")
         {
             continue;
         }
@@ -415,7 +421,7 @@ void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp, long from_
     {
         for (long index = from_index; index >= to_index; index--)
         {
-            if (!temp[index])
+            if (!temp[index] || temp[index]->title == "")
             {
                 continue;
             }
@@ -427,7 +433,7 @@ void output::display::tasks(std::vector<std::shared_ptr<Task>> &temp, long from_
     {
         for (long index = from_index; index <= to_index; index++)
         {
-            if (!temp[index])
+            if (!temp[index] || temp[index]->title == "")
             {
                 continue;
             }

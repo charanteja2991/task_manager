@@ -20,12 +20,14 @@ set (SRCS
     include/functions.hpp
     include/io.hpp
     include/logger.hpp
+    include/command_functions.hpp
     src/classes.cpp
     src/containers.cpp
     src/converts.cpp
     src/functions.cpp
     src/io.cpp
     src/logger.cpp
+    src/command_functions.cpp
     src/main.cpp
 )
 

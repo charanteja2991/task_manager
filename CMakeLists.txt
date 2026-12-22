@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.5)
-project(task_manager)
+project(taskman)
 
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
@@ -30,6 +30,6 @@ set (SRCS
 
 
 add_executable(${CMAKE_PROJECT_NAME} ${SRCS})
-target_include_directories(task_manager PRIVATE
+target_include_directories(taskman PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )

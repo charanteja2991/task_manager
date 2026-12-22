@@ -709,12 +709,34 @@ void start() noexcept(true)
     }
 
     std::unordered_map<std::string, std::function<void(std::vector<std::string> &)>> functions = {
-        {"new", create_new_task}, {"listall", f_listall}, {"showall", f_listall},
-        {"random", f_random},     {"help", f_help},       {"pshow", f_pshow},
-        {"showp", f_pshow},       {"tshow", f_tshow},     {"showt", f_tshow},
-        {"find", f_find},         {"search", f_find},     {"completed", f_completed},
-        {"done", f_completed},    {"undone", f_undone},   {"edit", f_edit},
-        {"delete", f_delete}};
+        {"new", create_new_task}, // to create a new task
+
+        {"listall", f_listall}, // these two shows all tasks
+        {"showall", f_listall}, // that include completed and not completed
+
+        {"random", f_random}, // yet to implement this
+        {"help", f_help},     // ahh, should show where commands.txt file exist in this
+
+        {"pshow", f_pshow}, // these two show the same thing
+        {"showp", f_pshow}, // ...
+
+        {"tshow", f_tshow}, // these two show the same thing
+        {"showt", f_tshow}, // ...
+
+        {"find", f_find},   //
+        {"search", f_find}, //
+
+        {"completed", f_completed}, //
+        {"done", f_completed},      //
+
+        {"undone", f_undone}, //
+
+        {"edit", f_edit}, //
+
+        {"delete", f_delete}, //
+
+        {"listdone", f_listdone},       //
+        {"listcompleted", f_listdone}}; //
 
     while (true)
     {

@@ -153,3 +153,10 @@ void f_listall(std::vector<std::string> &tokens)
 /*****************************************************************************************************************/
 
 void f_random(std::vector<std::string> &tokens) {}
+
+/*****************************************************************************************************************/
+
+void f_listdone(std::vector<std::string> &tokens)
+{
+    output::display::tasks(VEC_task_completed, VEC_task_completed.size(), "COMPLETED");
+}

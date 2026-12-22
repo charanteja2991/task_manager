@@ -14,3 +14,4 @@ void f_edit(std::vector<std::string> &);
 void f_delete(std::vector<std::string> &);
 void f_listall(std::vector<std::string> &);
 void f_random(std::vector<std::string> &);
+void f_listdone(std::vector<std::string> &);

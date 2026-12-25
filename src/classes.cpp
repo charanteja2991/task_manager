@@ -77,8 +77,10 @@ std::ostream &operator<<(std::ostream &cout, const Task &task)
     const char *title_ptr = &task.title[0], *description_ptr = &task.description[0];
     bool printed_time_priority = false;
 
-    while ((task.title.size() > task.description.size() && *title_ptr != '\0') ||
-           (task.title.size() <= task.description.size() && *description_ptr != '\0'))
+    while ((task.title.size() > task.description.size() && *title_ptr != '\0' ||
+            *description_ptr != 0) ||
+           (task.title.size() <= task.description.size() && *description_ptr != '\0' ||
+            *title_ptr != 0))
     {
 
         // title printer
@@ -131,15 +133,23 @@ std::ostream &operator<<(std::ostream &cout, const Task &task)
     return cout;
 }
 
-exception::exception() : message("classes.cpp -> exception::what()") {}
-exception::exception(const std::string &msg) : message(msg) {}
+exception::exception() : message("classes.cpp -> exception::what()")
+{
+}
+exception::exception(const std::string &msg) : message(msg)
+{
+}
 void exception::what()
 {
     std::cerr << message << '\n';
 }
 
-invalid_time_input::invalid_time_input() : exception("classes.cpp -> invalid_time_input") {}
-invalid_time_input::invalid_time_input(const std::string &msg) : exception(msg) {}
+invalid_time_input::invalid_time_input() : exception("classes.cpp -> invalid_time_input")
+{
+}
+invalid_time_input::invalid_time_input(const std::string &msg) : exception(msg)
+{
+}
 
 invalid_time_hour_input::invalid_time_hour_input()
     : invalid_time_input("classes.cpp -> invalid_time_hour_input")
@@ -153,7 +163,9 @@ invalid_time_day_input::invalid_time_day_input()
     : invalid_time_input("classes.cpp -> invalid_time_day_input")
 {
 }
-invalid_time_day_input::invalid_time_day_input(const std::string &msg) : invalid_time_input(msg) {}
+invalid_time_day_input::invalid_time_day_input(const std::string &msg) : invalid_time_input(msg)
+{
+}
 
 invalid_time_minute_input::invalid_time_minute_input()
     : invalid_time_input("classes.cpp -> invalid_time_minute_input")

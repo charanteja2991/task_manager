@@ -115,12 +115,19 @@ std::ostream &operator<<(std::ostream &cout, const Task &task)
 
         std::cout << " │ ";
 
+        short time_string_size, priority_string_size;
+
         // time printer
-        for (int i = 0; i < 10 - time_string.size(); i++)
+
+        (time_string.size() >= 11) ? time_string_size = 7 : time_string_size = time_string.size();
+
+        for (int i = 0; i < 10 - time_string_size; i++)
             std::cout << " ";
-        std::cout << time_string << " │";
+        time_string.size() >= 11 ? std::cout << "--INF--" << " │"
+                                 : std::cout << time_string << " │";
 
         // priority printer
+
         for (int i = 0; i < 5 - priority_string.size(); i++)
             std::cout << " ";
         std::cout << priority_string << " │";

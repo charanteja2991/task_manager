@@ -42,19 +42,22 @@ Tasks can be retrieved and organized using different criteria, allowing users to
 
 ## Available Commands
 
-| Command | Alias | Description |
-|---|---|---|
-| `new` | — | Create a new task |
-| `listall` | `showall` | Display all tasks |
-| `pshow <priority> <priority/-/+>` | `showp` | Filter tasks by priority range |
-| `tshow <time> <time/-/+>` | `showt` | Filter tasks by time range |
-| `find <task_name>` | `search` | Find a task by name |
-| `edit <task_name>` | — | Edit an existing task |
-| `done <task_name>` | — | Mark a task as completed |
-| `delete <task_name>` | — | Delete a task |
-| `random` | — | Select a random task |
-| `help` | — | Display available commands |
-| `exit` | — | Exit the application |
+| Command                           | Alias                                                      | Description                           |
+| --------------------------------- | ---------------------------------------------------------- | ------------------------------------- |
+| `new`                             | —                                                          | Create a new task                     |
+| `listall`                         | `showall`                                                  | Display all tasks                     |
+| `pshow <priority> <priority/-/+>` | `showp`                                                    | Filter tasks by priority range        |
+| `tshow <time> <time/-/+>`         | `showt`                                                    | Filter tasks by time range            |
+| `listdone`                        | `listcompleted`                                            | Shows the tasks that are completed    |
+| `showkw <task_names>`             | `kwshow`,`listkw`,`kwlist`,`lskw`,`kwls`,`findkw`,`kwfind` | Shows the tasks' keywords             |
+| `find <task_names>`               | `search`                                                   | Find a task by name                   |
+| `edit <task_names>`               | —                                                          | Edit an existing task                 |
+| `delete <task_names>`             | `remove`                                                   | Delete a task                         |
+| `done <task_names>`               | `completed`                                                | Mark a task as completed              |
+| `undone <task_names>`             | —                                                          | Mark a completed task as inccompleted |
+| `random`                          | —                                                          | Select a random task                  |
+| `help`                            | —                                                          | Display available commands            |
+| `exit`                            | —                                                          | Exit the application                  |
 
 ### Filtering Examples
 

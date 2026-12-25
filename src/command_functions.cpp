@@ -160,3 +160,38 @@ void f_listdone(std::vector<std::string> &tokens)
 {
     output::display::tasks(VEC_task_completed, VEC_task_completed.size(), "COMPLETED");
 }
+
+/*****************************************************************************************************************/
+
+void f_showkw(std::vector<std::string> &tokens)
+{
+    loginfo_FNSTART;
+
+    if (tokens.size() <= 1)
+    {
+        std::cerr << "Task names are required...\n";
+        logwarn << "Didn't give task names, returning";
+        return;
+    }
+
+    for (uint i = 1; i < tokens.size(); i++)
+    {
+        auto it = UOMAP_task_title.find(tokens.at(i));
+
+        if (it == UOMAP_task_title.end())
+        {
+            std::cout << "\nNo such task name as '" << tokens.at(i) << "'";
+        }
+        else
+        {
+            std::cout << "\n'" << tokens.at(i) << "' Task Keywords: ";
+
+            for (const std::string &s : it->second->keywords)
+            {
+                std::cout << s << "; ";
+            }
+        }
+    }
+
+    loginfo_FNEND;
+}

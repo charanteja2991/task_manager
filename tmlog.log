@@ -1,0 +1,13 @@
+[25-12-2026 11:51:13] </home/charanteja/Projects/C++/taskman/src/functions.cpp> (697) 'void start()' [INFO] = ============ NEW START ============
+
+
+[25-12-2026 11:51:13] </home/charanteja/Projects/C++/taskman/src/functions.cpp> (698) 'void start()' [INFO] = function start
+[25-12-2026 11:51:13] </home/charanteja/Projects/C++/taskman/src/io.cpp> (249) 'bool input::file::tasks_into_containers()' [INFO] = function start
+[25-12-2026 11:51:13] </home/charanteja/Projects/C++/taskman/src/io.cpp> (257) 'bool input::file::tasks_into_containers()' [INFO] = function end
+[25-12-2026 11:51:13] </home/charanteja/Projects/C++/taskman/src/functions.cpp> (708) 'void start()' [ERROR] = Couldn't load task objects into containers
+[25-12-2026 11:51:13] </home/charanteja/Projects/C++/taskman/src/io.cpp> (21) 'std::vector<std::__cxx11::basic_string<char> > input::user::get_tokens()' [INFO] = function start
+[25-12-2026 11:51:26] </home/charanteja/Projects/C++/taskman/src/io.cpp> (75) 'std::vector<std::__cxx11::basic_string<char> > input::user::get_tokens()' [INFO] = function end
+[25-12-2026 11:51:26] </home/charanteja/Projects/C++/taskman/src/io.cpp> (328) 'bool output::file::tasks_into_file()' [INFO] = Function start
+[25-12-2026 11:51:26] </home/charanteja/Projects/C++/taskman/src/io.cpp> (350) 'bool output::file::tasks_into_file()' [INFO] = function end
+[25-12-2026 11:51:26] </home/charanteja/Projects/C++/taskman/src/functions.cpp> (768) 'void start()' [INFO] = function end
+[25-12-2026 11:51:26] </home/charanteja/Projects/C++/taskman/src/functions.cpp> (769) 'void start()' [INFO] = ============ END ============

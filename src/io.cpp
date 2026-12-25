@@ -20,7 +20,7 @@ std::vector<std::string> input::user::get_tokens() noexcept(true)
 {
     loginfo << "function start";
     std::string input, chunk;
-    std::cout << "\n>> ";
+    std::cout << "\n\n>> ";
     std::getline(std::cin, input);
 
     std::vector<std::string> tokens;

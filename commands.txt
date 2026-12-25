@@ -1,13 +1,26 @@
-############################# AVAILABLE COMMAND LINES ##################################
+─────────────────────────────────────── AVAILABLE COMMAND LINES ───────────────────────────────────────
 
 new 			- Creates a new task
+Usage: new "title" "description" 2d3h4m 7
+
 listall			- Lists all the tasks from highest priority that may include completed and incompleted
+Usage: listall
+
 random			- Suggests a random task
-<time>			- General format is (3d6h32m). lists tasks below or equal to that time
+Usage: random
+
 delete <task_title>	- Deletes task from database
+Usage: delete "task1" "task2" ...
+
 done <task_title>	- Marks task as done
+Usage: done "task1" "task2" ...
+
 help 			- Displays all available commands 
+Usage: help
+
 save            - Saves the tasks into file
+Usage: save
+
 exit 			- Exits the program... duhh!!
 
-########################################################################################
+───────────────────────────────────────────────────────────────────────────────────────────────────────

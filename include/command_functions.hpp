@@ -15,3 +15,4 @@ void f_delete(std::vector<std::string> &);
 void f_listall(std::vector<std::string> &);
 void f_random(std::vector<std::string> &);
 void f_listdone(std::vector<std::string> &);
+void f_showkw(std::vector<std::string> &);

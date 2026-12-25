@@ -732,6 +732,7 @@ void start() noexcept(true)
         {"lst", f_tshow},   // ...
 
         {"find", f_find},   //
+        {"ls", f_find},     //
         {"search", f_find}, //
 
         {"completed", f_completed}, //

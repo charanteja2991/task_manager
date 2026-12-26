@@ -74,7 +74,7 @@ Tasks can be retrieved and organized using different criteria, allowing users to
 
 **Language:** C++
 
-**Standard:** C++20
+**Standard:** C++17
 
 **Build System:** CMake
 
@@ -120,7 +120,7 @@ This approach keeps the data human-readable and allows users to inspect or modif
 
 ### Prerequisites
 
-- A C++20-compatible compiler (GCC, Clang, or MSVC).
+- A C++17-compatible compiler (GCC, Clang, or MSVC).
 - CMake.
 - A supported terminal environment.
 
@@ -172,4 +172,4 @@ Sometimes, there are only 15 minutes available. Sometimes, there are two hours. 
 
 ---
 
-*Built with C++20.*
+*Built with C++17.*

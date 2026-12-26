@@ -257,9 +257,10 @@ bool input::file::tasks_into_containers() noexcept(true)
         return (stat(path.c_str(), &info) != 0) ? false : S_ISDIR(info.st_mode);
     };
 
-    // path: ~/.local/share/taskman/tasks.txt
-    std::string path = std::string(std::getenv("HOME") + std::string("/.local/share/taskman"));
+    // path: ~/.local/share/taskman/
+    std::string path = std::getenv("HOME") + std::string("/.local/share/taskman");
 
+    // if directory doesnt exist, it makes the directory and then returns
     if (!is_dir(path))
     {
         std::cerr << "No Tasks found\n";
@@ -291,8 +292,8 @@ bool input::file::tasks_into_containers() noexcept(true)
             continue;
 
         VEC_tasks.push_back(std::make_shared<Task>(task_obj)); // -------------------[]
-        VEC_task_priority.push_back(VEC_tasks.back());         // __________________________/
-        VEC_task_time.push_back(VEC_tasks.back());             // _____________________________/
+        VEC_task_priority.push_back(VEC_tasks.back());         // __________________/
+        VEC_task_time.push_back(VEC_tasks.back());             // _________________/
 
         UOMAP_task_title[task_obj.title] = VEC_tasks.back();
 

@@ -713,6 +713,7 @@ void start() noexcept(true)
 
         {"listall", f_listall}, // these two shows all tasks
         {"showall", f_listall}, // that include completed and not completed
+        {"lsall", f_listall},   // that include completed and not completed
 
         {"random", f_random}, // yet to implement this
         {"help", f_help},     // ahh, should show where commands.txt file exist in this
@@ -721,7 +722,7 @@ void start() noexcept(true)
         {"showp", f_pshow}, // ...
         {"plist", f_pshow}, // these two show the same thing
         {"listp", f_pshow}, // these two show the same thing
-        {"lsp", f_pshow},   // these two show the same thing
+        {"pls", f_pshow},   // these two show the same thing
         {"lsp", f_pshow},   // these two show the same thing
 
         {"tshow", f_tshow}, // these two show the same thing
@@ -732,7 +733,6 @@ void start() noexcept(true)
         {"lst", f_tshow},   // ...
 
         {"find", f_find},   //
-        {"ls", f_find},     //
         {"search", f_find}, //
 
         {"completed", f_completed}, //
@@ -743,9 +743,12 @@ void start() noexcept(true)
         {"edit", f_edit}, //
 
         {"delete", f_delete}, //
+        {"remove", f_delete}, //
 
-        {"listdone", f_listdone},       //
-        {"listcompleted", f_listdone}}; //
+        {"listdone", f_listdone},      //
+        {"listcompleted", f_listdone}, //
+        {"lsdone", f_listdone},        //
+    }; //
 
     while (true)
     {
@@ -760,7 +763,7 @@ void start() noexcept(true)
                 tokens.clear();
             }
 
-            else if (tokens.at(0) == "exit")
+            else if (tokens.at(0) == "exit" || tokens.at(0) == "quit")
             {
                 std::cout << "Saving into file..." << '\n';
                 if (output::file::tasks_into_file())

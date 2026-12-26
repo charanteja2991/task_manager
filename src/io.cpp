@@ -16,6 +16,8 @@
 #include <unordered_map>
 #include <vector>
 
+#include <sys/stat.h>
+
 std::vector<std::string> input::user::get_tokens() noexcept(true)
 {
     loginfo << "function start";
@@ -247,8 +249,26 @@ std::unordered_set<std::string> input::user::task_keywords()
 bool input::file::tasks_into_containers() noexcept(true)
 {
     loginfo << "function start";
+
+    // returns true or false based on if the given directory exists or not...
+    auto is_dir = [](const std::string &path) -> bool
+    {
+        struct stat info;
+        return (stat(path.c_str(), &info) != 0) ? false : S_ISDIR(info.st_mode);
+    };
+
+    // path: ~/.local/share/taskman/tasks.txt
+    std::string path = std::string(std::getenv("HOME") + std::string("/.local/share/taskman"));
+
+    if (!is_dir(path))
+    {
+        std::cerr << "No Tasks found\n";
+        mkdir(path.c_str(), 0755);
+        return false;
+    }
+
     // opening tasks.txt file
-    std::ifstream tasks_file_reader("tasks.txt");
+    std::ifstream tasks_file_reader(path + "/tasks.txt");
 
     // if opened file doesnt open, this function returns false
     if (!tasks_file_reader.is_open())
@@ -326,7 +346,9 @@ bool input::file::tasks_into_containers() noexcept(true)
 bool output::file::tasks_into_file()
 {
     loginfo << "Function start";
-    std::ofstream tasks_file_writer("tasks.txt");
+
+    std::ofstream tasks_file_writer(std::string(std::getenv("HOME")) +
+                                    std::string("/.local/share/taskman/tasks.txt"));
 
     for (std::shared_ptr<Task> &ptr : VEC_tasks)
     {

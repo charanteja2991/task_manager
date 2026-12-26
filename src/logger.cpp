@@ -9,7 +9,8 @@
 #include <sstream>
 #include <string>
 
-std::ofstream logfile("tmlog.log", std::ios::app);
+std::ofstream logfile("/home/charanteja/.local/state/tmlog.log",
+                      std::ios::app); // hardcoded i know..
 
 #define loginfo Logger(logfile, 'i', __FILE__, __LINE__, __PRETTY_FUNCTION__)
 #define logerr Logger(logfile, 'e', __FILE__, __LINE__, __PRETTY_FUNCTION__)

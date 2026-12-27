@@ -132,6 +132,8 @@ std::ostream &operator<<(std::ostream &cout, const Task &task)
             std::cout << " ";
         std::cout << priority_string << " │";
 
+        // !task.completed ? std::cout << " INCOMP │" : std::cout << "   COMP │";
+
         time_string.clear();
         priority_string.clear();
 

@@ -19,9 +19,11 @@ Task::Task(std::string tit, std::string desc = "NULL", unsigned long tm_needed =
 Task Task::operator()(const std::string &str)
 {
     loginfo << "function start";
+
     Task task_obj;
-    std::string chunk;
-    int where = 0;
+    std::string chunk; // chunk means the string is either name, desc, time, pri, or what not...
+    int where = 0; // where tracks on which iteration it is... this is helpful if the iteration is
+                   // in title, desc, time, pri, completed etc...
 
     for (const char &c : str)
     {
@@ -52,6 +54,8 @@ Task Task::operator()(const std::string &str)
                 std::cerr << "'where' value is not what it supposed to be\n";
             }
 
+            // Task::keywords iterate aithunnappudu 'where' value 5 untadi, so appudu manam 'where'
+            // value ni increase cheste break ayyi, migitha keywords ni copy cheyyadhu.
             if (where != 5)
                 where++;
 
@@ -62,6 +66,9 @@ Task Task::operator()(const std::string &str)
             chunk += c;
         }
     }
+
+    // last ki oka keyword ni miss chestadi iteration lo... daanini malli container lo thoyyaniki ee
+    // line... nothing else
     task_obj.keywords.insert(chunk);
 
     loginfo << "Function end";
@@ -71,12 +78,15 @@ Task Task::operator()(const std::string &str)
 std::ostream &operator<<(std::ostream &cout, const Task &task)
 {
     std::string title_chunk, desc_chunk,
-        time_string = convert::number_to_timestring(task.time_needed),
-        priority_string = std::to_string(task.priority);
+        time_string = convert::number_to_timestring(task.time_needed), // stores time as 1d2h3m...
+        priority_string = std::to_string(task.priority); // stores numbers as strings "3"
 
-    const char *title_ptr = &task.title[0], *description_ptr = &task.description[0];
-    bool printed_time_priority = false;
+    const char *title_ptr = &task.title[0],      // pointer pointing to start of the title
+        *description_ptr = &task.description[0]; // pointer pointing to start of description...
+    bool printed_time_priority = false;          // to make sure printing of time is done only once
 
+    // both pointers '\0' point ayyentavaraku iterate aithune untadi...
+    // yea bro need to study what condition i wrote...
     while ((task.title.size() > task.description.size() && *title_ptr != '\0' ||
             *description_ptr != 0) ||
            (task.title.size() <= task.description.size() && *description_ptr != '\0' ||

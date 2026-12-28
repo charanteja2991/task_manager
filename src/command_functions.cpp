@@ -1,14 +1,15 @@
 #include "command_functions.hpp"
 
-#include "containers.hpp" // needed for listall command
+#include "containers.hpp" // needed for listall command/function
 #include "functions.hpp"  // needed for find command
-#include "io.hpp"         // needed for listall command
+#include "io.hpp"         // needed for listall command/function
 #include "logger.hpp"
 
 #include <fstream> // needed for help command
 #include <iostream>
 #include <string> // string needed for help command
 
+// reads 'commands.txt' file which has all the commands in it..
 void f_help(std::vector<std::string> &tokens)
 {
     std::ifstream help_text_reader(std::string(std::getenv("HOME")) +
@@ -144,7 +145,8 @@ void f_delete(std::vector<std::string> &tokens)
 /*****************************************************************************************************************/
 
 void f_listall(std::vector<std::string> &tokens)
-{ // shows tasks through priority till its end (thats why
+{
+    // shows tasks through priority till its end (thats why
     // VEC_task_priority.size() is given) else only 10 tasks will be
     // printed
     output::display::tasks(VEC_task_not_completed, VEC_task_not_completed.size(), "INCOMPLETE");
@@ -153,7 +155,9 @@ void f_listall(std::vector<std::string> &tokens)
 
 /*****************************************************************************************************************/
 
-void f_random(std::vector<std::string> &tokens) {}
+void f_random(std::vector<std::string> &tokens)
+{
+}
 
 /*****************************************************************************************************************/
 

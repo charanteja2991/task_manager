@@ -11,7 +11,8 @@
 
 void f_help(std::vector<std::string> &tokens)
 {
-    std::ifstream help_text_reader("commands.txt");
+    std::ifstream help_text_reader(std::string(std::getenv("HOME")) +
+                                   std::string("/.local/share/taskman/commands.txt"));
     std::string line;
 
     if (help_text_reader.is_open())

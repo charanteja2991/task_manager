@@ -29,6 +29,10 @@ struct Task
     friend std::ostream &operator<<(std::ostream &, const Task &);
 };
 
+struct T
+{
+};
+
 class exception
 {
     const std::string message;
